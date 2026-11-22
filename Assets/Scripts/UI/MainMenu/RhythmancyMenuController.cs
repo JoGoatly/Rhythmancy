@@ -259,7 +259,7 @@ namespace RhythmWitchClone.UI.MainMenu
                 int progress = AchievementManager.Instance.GetProgressValue(definition);
                 bool unlocked = AchievementManager.Instance.GetProgress(definition.id).unlocked;
                 label.text = $"{(unlocked ? "[+]" : "[-]")}  {definition.title}  {(unlocked ? "FREIGESCHALTET" : $"{Mathf.Min(progress, definition.target)}/{definition.target}")}\n{definition.description}";
-                label.color = unlocked ? new Color(.98f, .82f, .35f) : new Color(.68f, .7f, .78f);
+                label.color = unlocked ? new Color(.22f, .14f, .04f) : new Color(.40f, .35f, .28f);
             }
         }
 
@@ -346,7 +346,7 @@ namespace RhythmWitchClone.UI.MainMenu
         private static readonly Color Ink = new Color(.08f, .07f, .16f, .97f);
         private static readonly Color PanelColor = new Color(.13f, .12f, .23f, .96f);
         private static readonly Color Accent = new Color(.42f, .82f, .92f, 1f);
-        private static TMP_FontAsset Font => TMP_Settings.defaultFontAsset;
+
 
         public static void Build(Transform canvasRoot)
         {
@@ -385,7 +385,7 @@ namespace RhythmWitchClone.UI.MainMenu
             logo.GetComponent<LayoutElement>().minHeight = 90;
             logo.GetComponent<RectTransform>().sizeDelta = new Vector2(0, 90);
             TMP_Text logoText = MakeLabel("PlaceholderText", logo.transform, "RHYTHMANCY", 64, Accent, TextAlignmentOptions.Center);
-            logoText.fontStyle = FontStyles.Bold;
+            logoText.fontStyle = FontStyles.Normal;
             logoText.rectTransform.anchorMin = Vector2.zero; logoText.rectTransform.anchorMax = Vector2.one;
             logoText.rectTransform.offsetMin = logoText.rectTransform.offsetMax = Vector2.zero;
             AddSubheading(main.transform, "MUSIKALISCHES ACTION-ABENTEUER", 18);
@@ -524,7 +524,7 @@ namespace RhythmWitchClone.UI.MainMenu
         private static TMP_Text MakeLabel(string name, Transform parent, string value, float size, Color color, TextAlignmentOptions alignment)
         {
             GameObject go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI)); go.transform.SetParent(parent, false);
-            TMP_Text text = go.GetComponent<TMP_Text>(); text.font = Font; text.text = value; text.fontSize = size; text.color = color;
+            TMP_Text text = go.GetComponent<TMP_Text>(); text.font = RhythmWitchClone.UI.GameTypography.ForName(text.name); text.text = value; text.fontSize = size; text.color = color;
             text.alignment = alignment; text.textWrappingMode = TextWrappingModes.Normal; text.raycastTarget = false;
             LayoutElement element = go.AddComponent<LayoutElement>(); element.minHeight = Mathf.Max(30, size * 1.8f); element.flexibleWidth = 1;
             go.GetComponent<RectTransform>().sizeDelta = new Vector2(0, element.minHeight);
@@ -532,7 +532,7 @@ namespace RhythmWitchClone.UI.MainMenu
             return text;
         }
 
-        private static void AddHeading(Transform parent, string value, float size) => MakeLabel("Heading", parent, value, size, Accent, TextAlignmentOptions.Center).fontStyle = FontStyles.Bold;
+        private static void AddHeading(Transform parent, string value, float size) => MakeLabel("Heading", parent, value, size, Accent, TextAlignmentOptions.Center).fontStyle = FontStyles.Normal;
         private static void AddSubheading(Transform parent, string value, float size) => MakeLabel("Subheading", parent, value, size, new Color(.7f, .76f, .85f), TextAlignmentOptions.Center);
         private static void AddBody(Transform parent, string value) => MakeLabel("BodyText", parent, value, 21, Color.white, TextAlignmentOptions.Center);
         private static void AddBack(Transform parent) => AddButton(parent, "BackButton", "ZURÜCK");
@@ -592,7 +592,7 @@ namespace RhythmWitchClone.UI.MainMenu
 
         private static void AddInfo(Transform parent, string heading, string body)
         {
-            MakeLabel(heading, parent, heading, 22, Accent, TextAlignmentOptions.Left).fontStyle = FontStyles.Bold;
+            MakeLabel("Heading", parent, heading, 22, Accent, TextAlignmentOptions.Left).fontStyle = FontStyles.Normal;
             MakeLabel(heading + "Text", parent, body, 18, Color.white, TextAlignmentOptions.TopLeft);
         }
 

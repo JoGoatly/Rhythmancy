@@ -294,7 +294,7 @@ namespace RhythmWitchClone.UI.Pause
     internal static class PauseMenuUiBuilder
     {
         private static readonly Color Accent = new Color(.42f, .82f, .92f, 1);
-        private static TMP_FontAsset Font => TMP_Settings.defaultFontAsset;
+
 
         public static void Build(Transform root)
         {
@@ -362,7 +362,7 @@ namespace RhythmWitchClone.UI.Pause
         private static TMP_Text AddText(Transform parent, string name, string value, float size, Color color)
         {
             GameObject go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI), typeof(LayoutElement)); go.transform.SetParent(parent, false);
-            TMP_Text text = go.GetComponent<TMP_Text>(); text.font = Font; text.text = value; text.fontSize = size; text.color = color; text.alignment = TextAlignmentOptions.Center;
+            TMP_Text text = go.GetComponent<TMP_Text>(); text.font = RhythmWitchClone.UI.GameTypography.ForName(text.name); text.text = value; text.fontSize = size; text.color = color; text.alignment = TextAlignmentOptions.Center;
             go.GetComponent<LayoutElement>().minHeight = Mathf.Max(40, size * 1.7f); go.GetComponent<LayoutElement>().flexibleWidth = 1;
             go.GetComponent<RectTransform>().sizeDelta = new Vector2(0, go.GetComponent<LayoutElement>().minHeight);
             text.raycastTarget = false;

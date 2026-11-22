@@ -172,7 +172,7 @@ namespace RhythmWitchClone.EditorTools
                 var rect = go.GetComponent<RectTransform>();
                 rect.anchorMin = new Vector2(.1f, .01f); rect.anchorMax = new Vector2(.9f, .07f);
                 rect.offsetMin = rect.offsetMax = Vector2.zero;
-                var text = go.GetComponent<TMP_Text>(); text.font = TMP_Settings.defaultFontAsset;
+                var text = go.GetComponent<TMP_Text>(); text.font = RhythmWitchClone.UI.GameTypography.ForName(text.name);
                 text.fontSize = 23; text.color = new Color(1f, .84f, .4f); text.alignment = TextAlignmentOptions.Center; text.text = ""; text.raycastTarget = false;
             }
             foreach (var row in root.GetComponentsInChildren<HorizontalLayoutGroup>(true))

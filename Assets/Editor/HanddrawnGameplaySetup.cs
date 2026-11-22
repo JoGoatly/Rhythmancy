@@ -63,7 +63,7 @@ namespace RhythmWitchClone.EditorTools
         static TMP_Text Label(string name, Transform parent, Vector2 position, Vector2 size, int fontSize)
         {
             var text = Rect(name, parent, Vector2.one * .5f, position, size).gameObject.AddComponent<TextMeshProUGUI>();
-            text.font = TMP_Settings.defaultFontAsset;
+            text.font = RhythmWitchClone.UI.GameTypography.ForName(text.name);
             text.fontSize = fontSize;
             text.color = new Color(.23f, .19f, .13f);
             text.alignment = TextAlignmentOptions.Center;

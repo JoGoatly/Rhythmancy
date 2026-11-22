@@ -9,16 +9,16 @@ Architecture:            x86_64
 Window Protocol:         Wayland (XWayland)
 Available memory:        15686 MB
 [Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-alexander" at "2026-11-13T10:13:56.921835Z"
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-alexander" at "2026-11-22T20:35:33.342454Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.17.4+4293ba1
-  Session Id:              14d4326fd5fd4362b3d2a9b5f79d050a
-  Correlation Id:          d6c5a3a966ac1bbc5e78753b366b1f03
-  External correlation Id: 1243142176707277856
+  Session Id:              086286ce8d214ce78c2fa6929d0024dd
+  Correlation Id:          e33150bec6b0e2a8e4b76862b03fbde8
+  External correlation Id: 2556745464262582821
   Machine Id:              zNzWAhB43Imdk1a5GjoWzON7jb0=
 [Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-alexander" (connect: 0.00s, validation: 0.00s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-alexander-notifications" at "2026-11-13T10:13:56.922579Z"
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-alexander-notifications" at "2026-11-22T20:35:33.343402Z"
 [Licensing::Module] Licensing Background thread has ended after 0.00s
 The selected window backend is (null) 
 Desktop is 1920 x 1080 @ 60 Hz
@@ -36,7 +36,7 @@ AssetImportWorker2
 -logFile
 Logs/AssetImportWorker2.log
 -srvPort
-40469
+34779
 -licensingIpc
 LicenseClient-alexander
 -job-worker-count
@@ -47,9 +47,9 @@ LicenseClient-alexander
 1
 Successfully changed project path to: /home/alexander/Dokumente/GitHub/Rhythmancy
 
-(Unity.vulkan-original:59276): Gtk-CRITICAL **: 11:13:57.190: gtk_label_set_text: assertion 'GTK_IS_LABEL (label)' failed
+(Unity.vulkan-original:11479): Gtk-CRITICAL **: 21:35:33.593: gtk_label_set_text: assertion 'GTK_IS_LABEL (label)' failed
 
-(Unity.vulkan-original:59276): Gtk-CRITICAL **: 11:13:57.190: gtk_label_set_text: assertion 'GTK_IS_LABEL (label)' failed
+(Unity.vulkan-original:11479): Gtk-CRITICAL **: 21:35:33.594: gtk_label_set_text: assertion 'GTK_IS_LABEL (label)' failed
 /home/alexander/Dokumente/GitHub/Rhythmancy
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
     "memorysetup-bucket-allocator-granularity=16"
@@ -86,12 +86,12 @@ Successfully changed project path to: /home/alexander/Dokumente/GitHub/Rhythmanc
     "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [140460645152448]  Target information:
+Player connection [140217730811584]  Target information:
 
-Player connection [140460645152448]  * "[IP] 10.189.26.98 [Port] 0 [Flags] 2 [Guid] 1863030470 [EditorId] 1863030470 [Version] 1048832 [Id] LinuxEditor(16,10.189.26.98) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+Player connection [140217730811584]  * "[IP] 10.156.51.98 [Port] 0 [Flags] 2 [Guid] 602213030 [EditorId] 602213030 [Version] 1048832 [Id] LinuxEditor(16,10.156.51.98) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
 
-Player connection [140460645152448] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [140460645152448] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [140217730811584] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [140217730811584] Host joined alternative multi-casting on [225.0.0.222:34997]...
 JobSystem: Creating JobQueue using job-worker-count value 7
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
@@ -103,7 +103,7 @@ Library Redirect Path: Library/
 [Physics::Module] SDK Version: 4.1.2
 [Physics::Module] Integration Version: 1.0.0
 [Physics::Module] Threading Mode: Multi-Threaded
-Refreshing native plugins compatible for Editor in 0,29 ms, found 0 plugins.
+Refreshing native plugins compatible for Editor in 0,27 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0,00 ms.
 Initialize engine version: 6000.0.68f1 (e1e9baaf294b)
 [Subsystems] Discovering subsystems at path /home/alexander/Unity/Hub/Editor/6000.0.68f1/Editor/Data/Resources/UnitySubsystems
@@ -122,49 +122,49 @@ L_ARB_texture_border_clamp GL_ARB_texture_buffer_object GL_ARB_texture_buffer_ob
 _11f_rev GL_ARB_vertex_type_2_10_10_10_rev GL_ARB_viewport_array GL_ATI_blend_equation_separate GL_ATI_texture_float GL_EXT_EGL_image_storage GL_EXT_EGL_image_storage_compression GL_EXT_EGL_sync GL_EXT_abgr GL_EXT_blend_equation_separate GL_EXT_debug_label GL_EXT_demote_to_helper_invocation GL_EXT_depth_bounds_test GL_EXT_draw_buffers2 GL_EXT_draw_instanced GL_EXT_framebuffer_blit GL_EXT_framebuffer_multisample GL_EXT_framebuffer_multisample_blit_scaled GL_EXT_framebuffer_object GL_EXT_framebuffer_sRGB GL_EXT_memory_object GL_EXT_memory_object_fd GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_pixel_buffer_object GL_EXT_polygon_offset_clamp GL_EXT_provoking_vertex GL_EXT_semaphore GL_EXT_semaphore_fd GL_EXT_shader_clock GL_EXT_shader_framebuffer_fetch GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_shader_integer_mix GL_EXT_shader_samples_identical GL_EXT_texture_array GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc GL_EXT_texture_filter_anisotropic 
 GL_EXT_texture_integer GL_EXT_texture_sRGB GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_decode GL_EXT_texture_shadow_lod GL_EXT_texture_shared_exponent GL_EXT_texture_snorm GL_EXT_texture_storage GL_EXT_texture_swizzle GL_EXT_timer_query GL_EXT_transform_feedback GL_EXT_vertex_array_bgra GL_EXT_vertex_attrib_64bit GL_IBM_multimode_draw_arrays GL_INTEL_blackhole_render GL_INTEL_conservative_rasterization GL_INTEL_performance_query GL_INTEL_shader_atomic_float_minmax GL_INTEL_shader_integer_functions2 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_KHR_context_flush_control GL_KHR_debug GL_KHR_no_error GL_KHR_parallel_shader_compile GL_KHR_robust_buffer_access_behavior GL_KHR_robustness GL_KHR_shader_subgroup GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_sliced_3d GL_MESA_framebuffer_flip_y GL_MESA_pack_invert GL_MESA_shader_integer_functions GL_MESA_texture_const_bandwidth GL_MESA_texture_signed_rgba GL_NV_alpha_to_coverage_dither_control GL_NV_compute_shader_deri
 vatives GL_NV_conditional_render GL_NV_copy_image GL_NV_depth_clamp GL_NV_fragment_shader_interlock GL_NV_packed_depth_stencil GL_NV_texture_barrier GL_OES_EGL_image GL_S3_s3tc
-OPENGL LOG: Creating OpenGL 4.6 graphics device ; Context level  <OpenGL 4.5> ; Context handle 485828848
+OPENGL LOG: Creating OpenGL 4.6 graphics device ; Context level  <OpenGL 4.5> ; Context handle 6418240
 Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
 Initialize mono
 Mono path[0] = '/home/alexander/Unity/Hub/Editor/6000.0.68f1/Editor/Data/Managed'
 Mono path[1] = '/home/alexander/Unity/Hub/Editor/6000.0.68f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-linux'
 Mono config path = '/home/alexander/Unity/Hub/Editor/6000.0.68f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56276
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56479
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: /home/alexander/Unity/Hub/Editor/6000.0.68f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport/UnityEditor.LinuxStandalone.Extensions.dll
-Registered in 0,000874 seconds.
-- Loaded All Assemblies, in  0,277 seconds
+Registered in 0,000861 seconds.
+- Loaded All Assemblies, in  0,218 seconds
 Native extension for LinuxStandalone target not found
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0,284 seconds
-Domain Reload Profiling: 561ms
-	BeginReloadAssembly (53ms)
+- Finished resetting the current domain, in  0,248 seconds
+Domain Reload Profiling: 466ms
+	BeginReloadAssembly (48ms)
 		ExecutionOrderSort (0ms)
 		DisableScriptedObjects (0ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (1ms)
-	RebuildCommonClasses (37ms)
-	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (46ms)
-	LoadAllAssembliesAndSetupDomain (128ms)
-		LoadAssemblies (52ms)
+		CreateAndSetChildDomain (0ms)
+	RebuildCommonClasses (25ms)
+	RebuildNativeTypeToScriptingClass (6ms)
+	initialDomainReloadingComplete (35ms)
+	LoadAllAssembliesAndSetupDomain (103ms)
+		LoadAssemblies (48ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (127ms)
-			TypeCache.Refresh (126ms)
-				TypeCache.ScanAssembly (116ms)
+		AnalyzeDomain (102ms)
+			TypeCache.Refresh (101ms)
+				TypeCache.ScanAssembly (92ms)
 			BuildScriptInfoCaches (0ms)
 			ResolveRequiredComponents (0ms)
-	FinalizeReload (284ms)
+	FinalizeReload (249ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (247ms)
+		SetupLoadedEditorAssemblies (209ms)
 			LogAssemblyErrors (0ms)
 			InitializePlatformSupportModulesInManaged (16ms)
 			SetLoadedEditorAssemblies (5ms)
-			BeforeProcessingInitializeOnLoad (50ms)
-			ProcessInitializeOnLoadAttributes (127ms)
-			ProcessInitializeOnLoadMethodAttributes (48ms)
+			BeforeProcessingInitializeOnLoad (45ms)
+			ProcessInitializeOnLoadAttributes (102ms)
+			ProcessInitializeOnLoadMethodAttributes (42ms)
 			AfterProcessingInitializeOnLoad (0ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
@@ -179,119 +179,106 @@ Begin MonoManager ReloadAssembly
   Product: Unity Personal
   Type: Assigned
   Expiration: Unlimited
-- Loaded All Assemblies, in  0,497 seconds
-Refreshing native plugins compatible for Editor in 0,19 ms, found 0 plugins.
+- Loaded All Assemblies, in  0,480 seconds
+Refreshing native plugins compatible for Editor in 0,15 ms, found 0 plugins.
 Native extension for LinuxStandalone target not found
 Package Manager log level set to [2]
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0,653 seconds
-Domain Reload Profiling: 1149ms
-	BeginReloadAssembly (96ms)
+- Finished resetting the current domain, in  0,601 seconds
+Domain Reload Profiling: 1081ms
+	BeginReloadAssembly (91ms)
 		ExecutionOrderSort (0ms)
 		DisableScriptedObjects (4ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (25ms)
-	RebuildCommonClasses (27ms)
+		CreateAndSetChildDomain (24ms)
+	RebuildCommonClasses (23ms)
 	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (33ms)
-	LoadAllAssembliesAndSetupDomain (334ms)
-		LoadAssemblies (184ms)
+	initialDomainReloadingComplete (26ms)
+	LoadAllAssembliesAndSetupDomain (333ms)
+		LoadAssemblies (194ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (187ms)
-			TypeCache.Refresh (133ms)
-				TypeCache.ScanAssembly (122ms)
-			BuildScriptInfoCaches (44ms)
+		AnalyzeDomain (175ms)
+			TypeCache.Refresh (126ms)
+				TypeCache.ScanAssembly (115ms)
+			BuildScriptInfoCaches (41ms)
 			ResolveRequiredComponents (8ms)
-	FinalizeReload (654ms)
+	FinalizeReload (602ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (519ms)
+		SetupLoadedEditorAssemblies (466ms)
 			LogAssemblyErrors (0ms)
 			InitializePlatformSupportModulesInManaged (2ms)
 			SetLoadedEditorAssemblies (3ms)
-			BeforeProcessingInitializeOnLoad (111ms)
-			ProcessInitializeOnLoadAttributes (363ms)
-			ProcessInitializeOnLoadMethodAttributes (37ms)
+			BeforeProcessingInitializeOnLoad (77ms)
+			ProcessInitializeOnLoadAttributes (347ms)
+			ProcessInitializeOnLoadMethodAttributes (34ms)
 			AfterProcessingInitializeOnLoad (2ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (3ms)
+		AwakeInstancesAfterBackupRestoration (2ms)
 Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
 AutoLocale: current locale expects 'C' but got 'de_AT.UTF-8'Launched and connected shader compiler UnityShaderCompiler after 0.01 seconds
 Refreshing native plugins compatible for Editor in 0.22 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6180 unused Assets / (5.2 MB). Loaded Objects now: 6890.
-Memory consumption went from 126.1 MB to 121.0 MB.
-Total: 8.431979 ms (FindLiveObjects: 0.424457 ms CreateObjectMapping: 0.464348 ms MarkObjects: 5.189538 ms  DeleteObjects: 2.352629 ms)
-
-========================================================================
-Received Import Request.
-  Time since last request: 11904.328334 seconds.
-  path: Assets/Scenes/Tutorial Level.unity
-  artifactKey: Guid(d14dff077bc569947b7ff348d90788af) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Scenes/Tutorial Level.unity using Guid(d14dff077bc569947b7ff348d90788af) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '8e383b8ebb9101e47985602b85f84452') in 0.156239329 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.000010 seconds.
-  path: Assets/Scripts/Gameplay/Beatlanecontroller.cs
-  artifactKey: Guid(6395b02d4b98f954aa0014a78745f6c5) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Scripts/Gameplay/Beatlanecontroller.cs using Guid(6395b02d4b98f954aa0014a78745f6c5) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'dbb0d85063bd64ccc0ae2701baf8c717') in 0.017352296 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
-
-========================================================================
-Received Import Request.
-  Time since last request: 1.287498 seconds.
-  path: Assets/Scripts/Cardabilitycontroller.cs
-  artifactKey: Guid(62829c6b769537c40ab50ab246fc2158) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Scripts/Cardabilitycontroller.cs using Guid(62829c6b769537c40ab50ab246fc2158) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '0cc9576472fa259bacd9c28dc00de4ad') in 0.002088215 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+Unloading 6185 unused Assets / (4.1 MB). Loaded Objects now: 6895.
+Memory consumption went from 126.4 MB to 122.3 MB.
+Total: 8.201969 ms (FindLiveObjects: 0.557655 ms CreateObjectMapping: 0.755678 ms MarkObjects: 4.936900 ms  DeleteObjects: 1.950698 ms)
 
 ========================================================================
 Received Prepare
+Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
+Refreshing native plugins compatible for Editor in 0.21 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 6179 unused Assets / (4.3 MB). Loaded Objects now: 6897.
+Memory consumption went from 124.5 MB to 120.1 MB.
+Total: 7.453179 ms (FindLiveObjects: 0.418735 ms CreateObjectMapping: 0.431866 ms MarkObjects: 5.076413 ms  DeleteObjects: 1.525116 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
 Begin MonoManager ReloadAssembly
-- Loaded All Assemblies, in  0.490 seconds
-Refreshing native plugins compatible for Editor in 0.20 ms, found 0 plugins.
+- Loaded All Assemblies, in  0.445 seconds
+Refreshing native plugins compatible for Editor in 0.18 ms, found 0 plugins.
 Native extension for LinuxStandalone target not found
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.600 seconds
-Domain Reload Profiling: 1094ms
-	BeginReloadAssembly (136ms)
+- Finished resetting the current domain, in  0.608 seconds
+Domain Reload Profiling: 1055ms
+	BeginReloadAssembly (122ms)
 		ExecutionOrderSort (0ms)
 		DisableScriptedObjects (4ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (53ms)
-	RebuildCommonClasses (26ms)
+		CreateAndSetChildDomain (43ms)
+	RebuildCommonClasses (25ms)
 	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (19ms)
-	LoadAllAssembliesAndSetupDomain (306ms)
-		LoadAssemblies (193ms)
+	initialDomainReloadingComplete (17ms)
+	LoadAllAssembliesAndSetupDomain (276ms)
+		LoadAssemblies (177ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (150ms)
-			TypeCache.Refresh (10ms)
+		AnalyzeDomain (133ms)
+			TypeCache.Refresh (9ms)
 				TypeCache.ScanAssembly (1ms)
-			BuildScriptInfoCaches (130ms)
-			ResolveRequiredComponents (8ms)
-	FinalizeReload (600ms)
+			BuildScriptInfoCaches (115ms)
+			ResolveRequiredComponents (7ms)
+	FinalizeReload (608ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (481ms)
+		SetupLoadedEditorAssemblies (471ms)
 			LogAssemblyErrors (0ms)
 			InitializePlatformSupportModulesInManaged (2ms)
 			SetLoadedEditorAssemblies (4ms)
-			BeforeProcessingInitializeOnLoad (96ms)
-			ProcessInitializeOnLoadAttributes (343ms)
-			ProcessInitializeOnLoadMethodAttributes (34ms)
+			BeforeProcessingInitializeOnLoad (75ms)
+			ProcessInitializeOnLoadAttributes (357ms)
+			ProcessInitializeOnLoadMethodAttributes (32ms)
 			AfterProcessingInitializeOnLoad (2ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
@@ -300,522 +287,8 @@ Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support c
 Refreshing native plugins compatible for Editor in 0.23 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6178 unused Assets / (4.3 MB). Loaded Objects now: 6908.
-Memory consumption went from 137.9 MB to 133.6 MB.
-Total: 7.181778 ms (FindLiveObjects: 0.438020 ms CreateObjectMapping: 0.414574 ms MarkObjects: 4.488384 ms  DeleteObjects: 1.839435 ms)
+Unloading 6185 unused Assets / (4.4 MB). Loaded Objects now: 6913.
+Memory consumption went from 137.5 MB to 133.1 MB.
+Total: 6.905137 ms (FindLiveObjects: 0.435753 ms CreateObjectMapping: 0.418410 ms MarkObjects: 4.482070 ms  DeleteObjects: 1.568000 ms)
 
 Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Prepare
-Begin MonoManager ReloadAssembly
-- Loaded All Assemblies, in  0.466 seconds
-Refreshing native plugins compatible for Editor in 0.20 ms, found 0 plugins.
-Native extension for LinuxStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.593 seconds
-Domain Reload Profiling: 1062ms
-	BeginReloadAssembly (120ms)
-		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (4ms)
-		BackupInstance (0ms)
-		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (37ms)
-	RebuildCommonClasses (26ms)
-	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (19ms)
-	LoadAllAssembliesAndSetupDomain (297ms)
-		LoadAssemblies (194ms)
-		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (140ms)
-			TypeCache.Refresh (8ms)
-				TypeCache.ScanAssembly (0ms)
-			BuildScriptInfoCaches (123ms)
-			ResolveRequiredComponents (8ms)
-	FinalizeReload (594ms)
-		ReleaseScriptCaches (0ms)
-		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (481ms)
-			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (2ms)
-			SetLoadedEditorAssemblies (4ms)
-			BeforeProcessingInitializeOnLoad (75ms)
-			ProcessInitializeOnLoadAttributes (355ms)
-			ProcessInitializeOnLoadMethodAttributes (43ms)
-			AfterProcessingInitializeOnLoad (2ms)
-			EditorAssembliesLoaded (0ms)
-		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (8ms)
-Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
-Refreshing native plugins compatible for Editor in 0.21 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6178 unused Assets / (4.2 MB). Loaded Objects now: 6911.
-Memory consumption went from 137.9 MB to 133.8 MB.
-Total: 7.355884 ms (FindLiveObjects: 0.417600 ms CreateObjectMapping: 0.440126 ms MarkObjects: 4.959584 ms  DeleteObjects: 1.537413 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Import Request.
-  Time since last request: 618.044216 seconds.
-  path: Assets/Art/Handdrawn/Tutorial-Bewegung&Rhythmus.png
-  artifactKey: Guid(356b0bf72fef0e7edbfb0062ee480add) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Tutorial-Bewegung&Rhythmus.png using Guid(356b0bf72fef0e7edbfb0062ee480add) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'c3aa8f74dac74c82864006f60003ade3') in 0.039460935 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.018821 seconds.
-  path: Assets/Art/Handdrawn/Tutorial-Notenblätter.png
-  artifactKey: Guid(723b857205ecfa7cf887574eb571b2d3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Tutorial-Notenblätter.png using Guid(723b857205ecfa7cf887574eb571b2d3) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'c920617bd7d959b45ec83dbeb1c23465') in 0.004902391 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.229281 seconds.
-  path: Assets/Art/Handdrawn/Tutorial-Notenblätter.png
-  artifactKey: Guid(723b857205ecfa7cf887574eb571b2d3) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Art/Handdrawn/Tutorial-Notenblätter.png using Guid(723b857205ecfa7cf887574eb571b2d3) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '2527ba4dc282cb2250ad5aadaace20e2') in 0.158604032 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
-
-========================================================================
-Received Import Request.
-  Time since last request: 10.284276 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial
-  artifactKey: Guid(8c5e76cd6cb561c5cbcd519746bef13d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Game-Tutorial using Guid(8c5e76cd6cb561c5cbcd519746bef13d) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'd8e0d6ffc2dd93f5655f74b09feff3d4') in 0.000455766 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.945613 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial
-  artifactKey: Guid(8c5e76cd6cb561c5cbcd519746bef13d) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Art/Handdrawn/Game-Tutorial using Guid(8c5e76cd6cb561c5cbcd519746bef13d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '1b5ccfa4be093c66059d2170b672b860') in 0.001974933 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
-
-========================================================================
-Received Import Request.
-  Time since last request: 4.035540 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Notenblätter.png
-  artifactKey: Guid(723b857205ecfa7cf887574eb571b2d3) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Notenblätter.png using Guid(723b857205ecfa7cf887574eb571b2d3) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '4ad97591816a94b09eed54e571cef4f0') in 0.005433677 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
-
-========================================================================
-Received Import Request.
-  Time since last request: 6.251452 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Bewegung&Rhythmus.png
-  artifactKey: Guid(356b0bf72fef0e7edbfb0062ee480add) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Bewegung&Rhythmus.png using Guid(356b0bf72fef0e7edbfb0062ee480add) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '4a3d22bd342dd6c71ca58ea5fc0bf567') in 0.009747923 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Import Request.
-  Time since last request: 7.084796 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Notenblätter.png
-  artifactKey: Guid(723b857205ecfa7cf887574eb571b2d3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Notenblätter.png using Guid(723b857205ecfa7cf887574eb571b2d3) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'b5b1e30729d44958fba222df00d7852a') in 0.010524168 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Prepare
-Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
-Refreshing native plugins compatible for Editor in 0.22 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6172 unused Assets / (4.2 MB). Loaded Objects now: 6915.
-Memory consumption went from 138.5 MB to 134.3 MB.
-Total: 7.405474 ms (FindLiveObjects: 0.453403 ms CreateObjectMapping: 0.444947 ms MarkObjects: 4.957741 ms  DeleteObjects: 1.546447 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Import Request.
-  Time since last request: 270.214747 seconds.
-  path: Assets/Art/Handdrawn/Illustrierter Marktstand mit Laterne und Tränken.png
-  artifactKey: Guid(2508322ce0031ec599d46084e5baaf6e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Illustrierter Marktstand mit Laterne und Tränken.png using Guid(2508322ce0031ec599d46084e5baaf6e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '385e9f54ae9b5a499d099f30967df6a8') in 0.009289542 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.231147 seconds.
-  path: Assets/Scripts/UI/MainMenu/StoryIntroController.cs
-  artifactKey: Guid(384a7bdb431d4c89b4253139db5f588b) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Scripts/UI/MainMenu/StoryIntroController.cs using Guid(384a7bdb431d4c89b4253139db5f588b) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'a2dfd292b698701fc06082863dd3f1e4') in 0.007535247 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.000012 seconds.
-  path: Assets/Scripts/UI/MainMenu/StoryIntroData.cs
-  artifactKey: Guid(c8918295d4d3445b94c965dde62301d0) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Scripts/UI/MainMenu/StoryIntroData.cs using Guid(c8918295d4d3445b94c965dde62301d0) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '1ade8fc3f2d7e877cdec0f2f46d1cb65') in 0.002052296 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
-
-========================================================================
-Received Prepare
-Begin MonoManager ReloadAssembly
-[Licensing::Client] Successfully resolved entitlement details
-- Loaded All Assemblies, in  0.466 seconds
-Refreshing native plugins compatible for Editor in 0.31 ms, found 0 plugins.
-Native extension for LinuxStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.600 seconds
-Domain Reload Profiling: 1068ms
-	BeginReloadAssembly (122ms)
-		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (4ms)
-		BackupInstance (0ms)
-		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (45ms)
-	RebuildCommonClasses (26ms)
-	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (19ms)
-	LoadAllAssembliesAndSetupDomain (295ms)
-		LoadAssemblies (181ms)
-		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (146ms)
-			TypeCache.Refresh (8ms)
-				TypeCache.ScanAssembly (1ms)
-			BuildScriptInfoCaches (128ms)
-			ResolveRequiredComponents (8ms)
-	FinalizeReload (600ms)
-		ReleaseScriptCaches (0ms)
-		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (481ms)
-			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (2ms)
-			SetLoadedEditorAssemblies (4ms)
-			BeforeProcessingInitializeOnLoad (83ms)
-			ProcessInitializeOnLoadAttributes (346ms)
-			ProcessInitializeOnLoadMethodAttributes (44ms)
-			AfterProcessingInitializeOnLoad (2ms)
-			EditorAssembliesLoaded (0ms)
-		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (11ms)
-Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
-Refreshing native plugins compatible for Editor in 0.20 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6178 unused Assets / (4.7 MB). Loaded Objects now: 6918.
-Memory consumption went from 138.3 MB to 133.5 MB.
-Total: 7.824348 ms (FindLiveObjects: 0.447015 ms CreateObjectMapping: 0.426831 ms MarkObjects: 4.730668 ms  DeleteObjects: 2.218831 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Import Request.
-  Time since last request: 13.308530 seconds.
-  path: Assets/Art/Handdrawn/Shop.png
-  artifactKey: Guid(2508322ce0031ec599d46084e5baaf6e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Shop.png using Guid(2508322ce0031ec599d46084e5baaf6e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'bca9e33670e409b49bb36e033aa8b91c') in 0.039644196 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Import Request.
-  Time since last request: 4.479807 seconds.
-  path: Assets/Art/Handdrawn/Shop.png
-  artifactKey: Guid(2508322ce0031ec599d46084e5baaf6e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Shop.png using Guid(2508322ce0031ec599d46084e5baaf6e) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '5e1edb012765fc0077d6df37b06b185d') in 0.00670872 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Import Request.
-  Time since last request: 10.574906 seconds.
-  path: Assets/Art/Handdrawn/Shop.png
-  artifactKey: Guid(2508322ce0031ec599d46084e5baaf6e) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Art/Handdrawn/Shop.png using Guid(2508322ce0031ec599d46084e5baaf6e) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '46e4272478d6606e505005b7aa76e1a1') in 0.153042016 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
-
-========================================================================
-Received Prepare
-Begin MonoManager ReloadAssembly
-- Loaded All Assemblies, in  0.456 seconds
-Refreshing native plugins compatible for Editor in 0.20 ms, found 0 plugins.
-Native extension for LinuxStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.547 seconds
-Domain Reload Profiling: 1007ms
-	BeginReloadAssembly (128ms)
-		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (4ms)
-		BackupInstance (0ms)
-		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (50ms)
-	RebuildCommonClasses (26ms)
-	RebuildNativeTypeToScriptingClass (6ms)
-	initialDomainReloadingComplete (19ms)
-	LoadAllAssembliesAndSetupDomain (281ms)
-		LoadAssemblies (174ms)
-		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (139ms)
-			TypeCache.Refresh (6ms)
-				TypeCache.ScanAssembly (0ms)
-			BuildScriptInfoCaches (123ms)
-			ResolveRequiredComponents (8ms)
-	FinalizeReload (548ms)
-		ReleaseScriptCaches (0ms)
-		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (435ms)
-			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (2ms)
-			SetLoadedEditorAssemblies (4ms)
-			BeforeProcessingInitializeOnLoad (72ms)
-			ProcessInitializeOnLoadAttributes (321ms)
-			ProcessInitializeOnLoadMethodAttributes (33ms)
-			AfterProcessingInitializeOnLoad (2ms)
-			EditorAssembliesLoaded (0ms)
-		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (8ms)
-Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
-Refreshing native plugins compatible for Editor in 0.22 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6178 unused Assets / (4.4 MB). Loaded Objects now: 6922.
-Memory consumption went from 138.3 MB to 133.9 MB.
-Total: 7.028737 ms (FindLiveObjects: 0.408658 ms CreateObjectMapping: 0.449563 ms MarkObjects: 4.539054 ms  DeleteObjects: 1.630594 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Import Request.
-  Time since last request: 31.918192 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Bewegung&Rhythmus.png
-  artifactKey: Guid(356b0bf72fef0e7edbfb0062ee480add) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Bewegung&Rhythmus.png using Guid(356b0bf72fef0e7edbfb0062ee480add) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: '3c48e7fab00f2c17ce23b6bacb2465f3') in 0.075444917 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
-
-========================================================================
-Received Import Request.
-  Time since last request: 19.021245 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Wellen&Belohnungen.png
-  artifactKey: Guid(67af40f1930743f6aa9325c5f5813ab5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Wellen&Belohnungen.png using Guid(67af40f1930743f6aa9325c5f5813ab5) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'a78034bf2f679ec0fedc10f9341c1c9f') in 0.006183702 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.306059 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Wellen&Belohnungen.png
-  artifactKey: Guid(67af40f1930743f6aa9325c5f5813ab5) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Wellen&Belohnungen.png using Guid(67af40f1930743f6aa9325c5f5813ab5) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'b47de356ebe22a7a0dca2b29d1e7a42b') in 0.157857013 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
-
-========================================================================
-Received Import Request.
-  Time since last request: 4.605532 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Wellen&Belohnungen.png
-  artifactKey: Guid(67af40f1930743f6aa9325c5f5813ab5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Wellen&Belohnungen.png using Guid(67af40f1930743f6aa9325c5f5813ab5) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'cc7fab15b6fdf3ca05a98a0da74f9427') in 0.007851053 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
-
-========================================================================
-Received Import Request.
-  Time since last request: 11.877041 seconds.
-  path: Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Wellen&Belohnungen.png
-  artifactKey: Guid(67af40f1930743f6aa9325c5f5813ab5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
-Start importing Assets/Art/Handdrawn/Game-Tutorial/Tutorial-Wellen&Belohnungen.png using Guid(67af40f1930743f6aa9325c5f5813ab5) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (artifact id: 'd13747df7655dfd2ab5904616b4079b9') in 0.010192591 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
-
-========================================================================
-Received Prepare
-Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
-Refreshing native plugins compatible for Editor in 0.21 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6172 unused Assets / (4.4 MB). Loaded Objects now: 6926.
-Memory consumption went from 140.1 MB to 135.7 MB.
-Total: 7.767878 ms (FindLiveObjects: 0.512847 ms CreateObjectMapping: 0.492649 ms MarkObjects: 4.928117 ms  DeleteObjects: 1.833180 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Import Request.
-  Time since last request: 2040.156752 seconds.
-  path: Assets/Scripts/UpgradeController.cs
-  artifactKey: Guid(cc300457ee287c24d95848883573a4eb) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Scripts/UpgradeController.cs using Guid(cc300457ee287c24d95848883573a4eb) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'b5cf1d9a2d8a5ceafc19f46348619c9b') in 0.008314863 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.000018 seconds.
-  path: Assets/Resources/GameTutorial.asset
-  artifactKey: Guid(e39166c4ca094dc4bdcd9496e09164cd) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Resources/GameTutorial.asset using Guid(e39166c4ca094dc4bdcd9496e09164cd) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '9edba7b034995486d12804fdbca7f47f') in 0.007008843 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
-
-========================================================================
-Received Import Request.
-  Time since last request: 0.000011 seconds.
-  path: Assets/Scenes/SafeZone.unity
-  artifactKey: Guid(ec7b0d6384bbf6342bb0600918a5f71e) Importer(2089858483,192608db42251d675da83286b1cce702)
-Start importing Assets/Scenes/SafeZone.unity using Guid(ec7b0d6384bbf6342bb0600918a5f71e) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '26a22c62f0b79a9fc2077f0c2262c356') in 0.015933974 seconds
-Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
-
-========================================================================
-Received Prepare
-Begin MonoManager ReloadAssembly
-[Licensing::Client] Successfully resolved entitlement details
-- Loaded All Assemblies, in  0.470 seconds
-Refreshing native plugins compatible for Editor in 0.18 ms, found 0 plugins.
-Native extension for LinuxStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.582 seconds
-Domain Reload Profiling: 1055ms
-	BeginReloadAssembly (131ms)
-		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (4ms)
-		BackupInstance (0ms)
-		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (51ms)
-	RebuildCommonClasses (28ms)
-	RebuildNativeTypeToScriptingClass (7ms)
-	initialDomainReloadingComplete (19ms)
-	LoadAllAssembliesAndSetupDomain (288ms)
-		LoadAssemblies (179ms)
-		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (144ms)
-			TypeCache.Refresh (9ms)
-				TypeCache.ScanAssembly (1ms)
-			BuildScriptInfoCaches (126ms)
-			ResolveRequiredComponents (8ms)
-	FinalizeReload (582ms)
-		ReleaseScriptCaches (0ms)
-		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (469ms)
-			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (2ms)
-			SetLoadedEditorAssemblies (4ms)
-			BeforeProcessingInitializeOnLoad (84ms)
-			ProcessInitializeOnLoadAttributes (336ms)
-			ProcessInitializeOnLoadMethodAttributes (39ms)
-			AfterProcessingInitializeOnLoad (3ms)
-			EditorAssembliesLoaded (0ms)
-		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (9ms)
-Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
-Refreshing native plugins compatible for Editor in 0.21 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6178 unused Assets / (4.9 MB). Loaded Objects now: 6928.
-Memory consumption went from 139.6 MB to 134.7 MB.
-Total: 8.043004 ms (FindLiveObjects: 0.548506 ms CreateObjectMapping: 0.558373 ms MarkObjects: 4.398728 ms  DeleteObjects: 2.536014 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Prepare
-Begin MonoManager ReloadAssembly
-[Licensing::Client] Successfully resolved entitlement details
-- Loaded All Assemblies, in  0.476 seconds
-Refreshing native plugins compatible for Editor in 0.18 ms, found 0 plugins.
-Native extension for LinuxStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.568 seconds
-Domain Reload Profiling: 1047ms
-	BeginReloadAssembly (130ms)
-		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (4ms)
-		BackupInstance (0ms)
-		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (46ms)
-	RebuildCommonClasses (27ms)
-	RebuildNativeTypeToScriptingClass (7ms)
-	initialDomainReloadingComplete (19ms)
-	LoadAllAssembliesAndSetupDomain (296ms)
-		LoadAssemblies (194ms)
-		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (137ms)
-			TypeCache.Refresh (6ms)
-				TypeCache.ScanAssembly (0ms)
-			BuildScriptInfoCaches (122ms)
-			ResolveRequiredComponents (7ms)
-	FinalizeReload (569ms)
-		ReleaseScriptCaches (0ms)
-		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (454ms)
-			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (2ms)
-			SetLoadedEditorAssemblies (4ms)
-			BeforeProcessingInitializeOnLoad (79ms)
-			ProcessInitializeOnLoadAttributes (329ms)
-			ProcessInitializeOnLoadMethodAttributes (36ms)
-			AfterProcessingInitializeOnLoad (2ms)
-			EditorAssembliesLoaded (0ms)
-		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (9ms)
-Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
-Refreshing native plugins compatible for Editor in 0.21 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6178 unused Assets / (4.2 MB). Loaded Objects now: 6931.
-Memory consumption went from 139.6 MB to 135.4 MB.
-Total: 7.604862 ms (FindLiveObjects: 0.502390 ms CreateObjectMapping: 0.447810 ms MarkObjects: 4.710827 ms  DeleteObjects: 1.942199 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Prepare
-Begin MonoManager ReloadAssembly
-[Licensing::Client] Successfully resolved entitlement details
-- Loaded All Assemblies, in  0.483 seconds
-Refreshing native plugins compatible for Editor in 0.19 ms, found 0 plugins.
-Native extension for LinuxStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.608 seconds
-Domain Reload Profiling: 1093ms
-	BeginReloadAssembly (124ms)
-		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (4ms)
-		BackupInstance (0ms)
-		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (40ms)
-	RebuildCommonClasses (28ms)
-	RebuildNativeTypeToScriptingClass (7ms)
-	initialDomainReloadingComplete (23ms)
-	LoadAllAssembliesAndSetupDomain (304ms)
-		LoadAssemblies (192ms)
-		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (149ms)
-			TypeCache.Refresh (6ms)
-				TypeCache.ScanAssembly (0ms)
-			BuildScriptInfoCaches (133ms)
-			ResolveRequiredComponents (8ms)
-	FinalizeReload (608ms)
-		ReleaseScriptCaches (0ms)
-		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (491ms)
-			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (2ms)
-			SetLoadedEditorAssemblies (15ms)
-			BeforeProcessingInitializeOnLoad (90ms)
-			ProcessInitializeOnLoadAttributes (348ms)
-			ProcessInitializeOnLoadMethodAttributes (34ms)
-			AfterProcessingInitializeOnLoad (2ms)
-			EditorAssembliesLoaded (0ms)
-		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (9ms)
-Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization
-Refreshing native plugins compatible for Editor in 0.22 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6178 unused Assets / (4.4 MB). Loaded Objects now: 6934.
-Memory consumption went from 139.7 MB to 135.3 MB.
-Total: 7.127263 ms (FindLiveObjects: 0.459575 ms CreateObjectMapping: 0.413622 ms MarkObjects: 4.629953 ms  DeleteObjects: 1.623107 ms)
-
-Prepare: number of updated asset objects reloaded= 2

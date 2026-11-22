@@ -123,7 +123,8 @@ namespace RhythmWitchClone.UI.Pause
             _isGameOver = true;
             Time.timeScale = 0f;
             pauseRootPanel.SetActive(false); // falls Pause gerade offen war, schließen
-            if (gameOverPanel != null) gameOverPanel.SetActive(true);
+            bool illustrated = IllustratedGameOverController.Show(gameObject.scene.name, mainMenuSceneName);
+            if (gameOverPanel != null) gameOverPanel.SetActive(!illustrated);
 
             if (AudioManager.Instance != null)
             {

@@ -105,7 +105,7 @@ namespace RhythmWitchClone.Levels
         private TMP_Text ShopLabel(string name, Transform parent, Vector2 min, Vector2 max, float size)
         {
             var label = ShopRect(name, parent, min, max).gameObject.AddComponent<TextMeshProUGUI>();
-            label.font = TMP_Settings.defaultFontAsset;
+            label.font = RhythmWitchClone.UI.GameTypography.ForName(label.name);
             label.fontSize = size;
             label.enableAutoSizing = true;
             label.fontSizeMin = 14; label.fontSizeMax = size;

@@ -1,4 +1,3 @@
-using UnityEditor.ShaderGraph.Legacy;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "GameSettingsObject", menuName = "Scriptable Objects/GameSettingsObject")]

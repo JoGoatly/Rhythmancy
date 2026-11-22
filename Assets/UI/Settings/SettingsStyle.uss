@@ -1,3 +1,12 @@
+* {
+    -unity-font-definition: url("../../Resources/Typography/Baloo2.ttf");
+}
+
+.typography-heading {
+    -unity-font-definition: url("../../Resources/Typography/Fredoka.ttf");
+    -unity-font-style: normal;
+}
+
 .styalizedBorder {
     border-width: 5px;
     border-color: rgb(0, 0, 0);

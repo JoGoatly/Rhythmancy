@@ -51,6 +51,9 @@
     <Compile Include="Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs" />
     <Compile Include="Assets/Editor/RhythmancyMenuSetup.cs" />
     <Compile Include="Assets/Editor/RhythmancyMenuSmokeTests.cs" />
+    <Compile Include="Assets/Editor/IllustratedMenuSetup.cs" />
+    <Compile Include="Assets/Editor/GameTypographySetup.cs" />
+    <Compile Include="Assets/Editor/StandaloneBuild.cs" />
     <Compile Include="Assets/Editor/MainCharacterSetup.cs" />
     <Compile Include="Assets/Editor/MainCharacterRuntimeChecks.cs" />
     <Compile Include="Assets/Editor/HanddrawnGameplaySetup.cs" />

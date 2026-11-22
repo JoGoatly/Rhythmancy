@@ -64,6 +64,7 @@
     <Compile Include="Assets/Scripts/UI/Settings/AudioSettingsPanel.cs" />
     <Compile Include="Assets/Scripts/Core/AchievementCatalog.cs" />
     <Compile Include="Assets/Scripts/Save/SaveSystem.cs" />
+    <Compile Include="Assets/Scripts/UI/MainMenu/MenuDestinationPreview.cs" />
     <Compile Include="Assets/Scripts/UI/Pause/PauseMenuController.cs" />
     <Compile Include="Assets/Scripts/UI/MainMenu/StoryIntroData.cs" />
     <Compile Include="Assets/Scripts/UI/Settings/SettingsController.cs" />
@@ -74,8 +75,10 @@
     <Compile Include="Assets/Scripts/EnemyController.cs" />
     <Compile Include="Assets/Scripts/Gameplay/MainCharacter.cs" />
     <Compile Include="Assets/Scripts/UI/IllustratedResourceBar.cs" />
+    <Compile Include="Assets/Scripts/UI/GameTypography.cs" />
     <Compile Include="Assets/TutorialInfo/Scripts/Readme.cs" />
     <Compile Include="Assets/Scripts/UI/MainMenu/StoryIntroController.cs" />
+    <Compile Include="Assets/Scripts/UI/IllustratedMenuTabs.cs" />
     <Compile Include="Assets/Scripts/Gameplay/Beatlanecontroller.cs" />
     <Compile Include="Assets/Scripts/Level/SafeZoneController.cs" />
     <Compile Include="Assets/Scripts/Core/GameSettingsObject.cs" />
@@ -83,6 +86,7 @@
     <Compile Include="Assets/Scripts/Gameplay/MusicSheetCatalog.cs" />
     <Compile Include="Assets/Scripts/Core/GameSettings.cs" />
     <Compile Include="Assets/Scripts/UI/MenuStatus.cs" />
+    <Compile Include="Assets/Scripts/UI/Pause/IllustratedGameOverController.cs" />
     <Compile Include="Assets/Scripts/Cardabilitycontroller.cs" />
     <Compile Include="Assets/Scripts/UI/Pause/PauseSceneLauncher.cs" />
     <Compile Include="Assets/Scripts/UI/MainMenu/SaveSlotSelectionController.cs" />
@@ -106,8 +110,10 @@
     <None Include="Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt" />
     <None Include="Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader" />
     <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF.shader" />
+    <None Include="Assets/Resources/Typography/Fredoka-OFL.txt" />
     <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader" />
     <None Include="Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt" />
+    <None Include="Assets/Resources/Typography/Baloo2-OFL.txt" />
     <None Include="Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc" />
     <None Include="Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc" />
     <None Include="Assets/UI/Settings/Settings.uxml" />

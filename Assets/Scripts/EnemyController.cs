@@ -529,6 +529,7 @@ namespace RhythmWitchClone.Gameplay
             }
 
             TextMeshPro tmp = textObject.AddComponent<TextMeshPro>();
+            tmp.font = RhythmWitchClone.UI.GameTypography.Body;
             tmp.text = amount.ToString();
             tmp.fontSize = damageTextFontSize;
             tmp.color = damageTextColor;
