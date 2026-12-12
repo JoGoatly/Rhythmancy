@@ -1,0 +1,1 @@
+PASS: Unity compile; four assigned drawings; speed/damage/health per prefab; visual aspect ratios; fitted colliders; actual TakeDamage health reduction; five wave counts; single elite only in wave 5; pair from wave 3; legacy fallback. Editor checks and lineup rendering, not a full playthrough.

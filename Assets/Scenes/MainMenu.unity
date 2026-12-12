@@ -703,8 +703,8 @@ MonoBehaviour:
     label: {fileID: 1990062097}
   backButton: {fileID: 430270484}
   mainMenuController: {fileID: 745596945}
-  tutorialSceneName: Tutorial Level
-  gameSceneName: SafeZone
+  tutorialSceneName: Reisekarte
+  gameSceneName: Reisekarte
 --- !u!1 &322204438
 GameObject:
   m_ObjectHideFlags: 0
@@ -2377,6 +2377,11 @@ MonoBehaviour:
       bushSpeedMultiplier: 0.5
       bushSlowAreaSize: 0.8
       brightnessRange: {x: 0.75, y: 1}
+  tutorialEnemyVariants:
+  - {fileID: 2781122862677714322, guid: f81c5e4818bab8a49a2d8203b390b60b, type: 3}
+  - {fileID: 2663329692511131338, guid: e6de9203764fe041f9a2673f90f44518, type: 3}
+  - {fileID: 4402469075812788469, guid: 44731cc5ca570470fac6f3796c6f5ad1, type: 3}
+  - {fileID: 1035901604687110766, guid: b028d813a27b2a5219ddb08cd218ead3, type: 3}
   environmentScenes:
   - sceneName: SafeZone
     mapSettings:

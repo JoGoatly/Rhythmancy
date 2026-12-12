@@ -977,19 +977,28 @@ namespace RhythmWitchClone.Gameplay
         /// </summary>
         public void WinLevel()
         {
+            if (_hasWonLevel) return;
             _hasWonLevel = true;
 
+            JourneyProgress.Complete(gameObject.scene.name);
             if (LevelManager.Instance != null)
             {
                 LevelManager.Instance.MarkCurrentLevelCompleted();
             }
 
-            if (winText != null)
+            bool isTutorial = SceneManager.GetActiveScene().name.StartsWith("Tutorial", System.StringComparison.OrdinalIgnoreCase);
+            if (isTutorial)
+            {
+                if (winPanel != null) winPanel.SetActive(false);
+                RhythmWitchClone.UI.TutorialCompletionWindow.Show(BackToMenuFromWin);
+            }
+
+            if (!isTutorial && winText != null)
             {
                 winText.text = "Level geschafft!";
             }
 
-            if (winPanel != null)
+            if (!isTutorial && winPanel != null)
             {
                 winPanel.SetActive(true);
             }
@@ -1005,7 +1014,7 @@ namespace RhythmWitchClone.Gameplay
 
         private void BackToMenuFromWin()
         {
-            SceneManager.LoadScene(safeZoneSceneName);
+            JourneyProgress.ReturnToMap();
         }
     }
 }

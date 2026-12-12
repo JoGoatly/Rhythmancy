@@ -155,6 +155,10 @@ namespace RhythmWitchClone.Levels
         [Header("Kapitel (Reihenfolge = Spielreihenfolge)")]
         [SerializeField] private List<Chapter> chapters = new List<Chapter>();
 
+        [Header("Notengegner – Einführung in den fünf Kampfwellen")]
+        [Tooltip("Reihenfolge: Viertelnote, Achtelnote, Notenpaar, Notenschlüssel. Fehlende Einträge werden aus Resources/NoteEnemyRoster ergänzt.")]
+        [SerializeField] private GameObject[] tutorialEnemyVariants = new GameObject[0];
+
         [Header("Weitere Szenen mit Wald/Steinen/Büschen, aber ohne Gegner (z.B. Safe Zone)")]
         [SerializeField] private List<EnvironmentScene> environmentScenes = new List<EnvironmentScene>();
 
@@ -191,9 +195,32 @@ namespace RhythmWitchClone.Levels
                 return;
             }
 
+            ConfigureJourney();
             Instance = this;
             DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private void ConfigureJourney()
+        {
+            var template = chapters.Find(c => c.sceneName == "Tutorial Level");
+            if (template == null) return;
+            var roster = Resources.Load<NoteEnemyRoster>("NoteEnemyRoster");
+            for (int stage=1; stage<5; stage++)
+            {
+                if (chapters.Exists(c=>c.sceneName == JourneyProgress.Scenes[stage])) continue;
+                var chapter = new Chapter { chapterName=JourneyProgress.Names[stage], sceneName=JourneyProgress.Scenes[stage], mapSettings=JsonUtility.FromJson<MapSettings>(JsonUtility.ToJson(template.mapSettings)) };
+                var level = new Level { levelName=chapter.chapterName };
+                for(int type=0; type<4; type++)
+                    level.enemies.Add(new EnemySpawn { enemyPrefab=roster.prefabs[type], count=type==3 ? stage : stage+1 });
+                chapter.levels.Add(level); chapters.Add(chapter);
+            }
+        }
+        public void LoadJourneyStage(int stage)
+        {
+            if (!JourneyProgress.Unlocked(stage)) return;
+            int chapter=chapters.FindIndex(c=>c.sceneName==JourneyProgress.Scenes[stage]);
+            if(chapter>=0) LoadLevel(chapter,0);
         }
 
         private void OnValidate()
@@ -396,8 +423,7 @@ namespace RhythmWitchClone.Levels
             {
                 if (root == null || player == null) yield break;
                 CurrentWave = wave;
-                Level waveLevel = new Level();
-                waveLevel.enemies.Add(new EnemySpawn { enemyPrefab = template.enemyPrefab, count = wave });
+                Level waveLevel = CreateTutorialWave(template.enemyPrefab, wave);
                 SpawnEnemies(waveLevel, map, root, player.transform.position);
 
                 // Erst nach dem letzten besiegten Gegner beginnt die nächste Welle.
@@ -412,6 +438,37 @@ namespace RhythmWitchClone.Levels
             }
 
             player.WinLevel();
+        }
+
+        private void EnsureTutorialEnemyVariants()
+        {
+            if (tutorialEnemyVariants == null) tutorialEnemyVariants = new GameObject[4];
+            if (tutorialEnemyVariants.Length < 4) Array.Resize(ref tutorialEnemyVariants, 4);
+            NoteEnemyRoster defaults = null;
+            for (int i = 0; i < 4; i++)
+            {
+                if (tutorialEnemyVariants[i] != null) continue;
+                if (defaults == null) defaults = Resources.Load<NoteEnemyRoster>("NoteEnemyRoster");
+                if (defaults == null || defaults.prefabs == null || i >= defaults.prefabs.Length || defaults.prefabs[i] == null)
+                    throw new InvalidOperationException("Missing note enemy " + i + " in Resources/NoteEnemyRoster.");
+                tutorialEnemyVariants[i] = defaults.prefabs[i];
+            }
+        }
+
+        // Same enemy counts as before; introduce one new role at a time.
+        private Level CreateTutorialWave(GameObject fallback, int wave)
+        {
+            EnsureTutorialEnemyVariants();
+            var result = new Level();
+            for (int i = 0; i < wave; i++)
+            {
+                // The clef is an elite and appears once, in the final wave.
+                int variant = wave >= 5 && i == wave - 1 ? 3 : i % 3;
+                GameObject prefab = variant < tutorialEnemyVariants.Length
+                    && tutorialEnemyVariants[variant] != null ? tutorialEnemyVariants[variant] : fallback;
+                result.enemies.Add(new EnemySpawn { enemyPrefab = prefab, count = 1 });
+            }
+            return result;
         }
 
         /// <summary>

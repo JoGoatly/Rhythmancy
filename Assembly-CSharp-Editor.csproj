@@ -49,11 +49,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs" />
+    <Compile Include="Assets/Editor/JourneyVisualRefresh.cs" />
     <Compile Include="Assets/Editor/RhythmancyMenuSetup.cs" />
+    <Compile Include="Assets/Editor/NoteEnemySetup.cs" />
     <Compile Include="Assets/Editor/RhythmancyMenuSmokeTests.cs" />
+    <Compile Include="Assets/Editor/ShopSceneSetup.cs" />
+    <Compile Include="Assets/Editor/NoteEnemyRuntimeChecks.cs" />
     <Compile Include="Assets/Editor/IllustratedMenuSetup.cs" />
+    <Compile Include="Assets/Editor/JourneyRuntimeChecks.cs" />
     <Compile Include="Assets/Editor/GameTypographySetup.cs" />
     <Compile Include="Assets/Editor/StandaloneBuild.cs" />
+    <Compile Include="Assets/Editor/JourneyMapSetup.cs" />
     <Compile Include="Assets/Editor/MainCharacterSetup.cs" />
     <Compile Include="Assets/Editor/MainCharacterRuntimeChecks.cs" />
     <Compile Include="Assets/Editor/HanddrawnGameplaySetup.cs" />

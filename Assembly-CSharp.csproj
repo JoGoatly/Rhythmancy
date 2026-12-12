@@ -50,9 +50,11 @@
   <ItemGroup>
     <Compile Include="Assets/Scripts/Core/GameSession.cs" />
     <Compile Include="Assets/Scripts/Core/RhythmancySettings.cs" />
+    <Compile Include="Assets/Scripts/UI/Shop/ShopController.cs" />
     <Compile Include="Assets/Scripts/UI/MenuSetupVersion.cs" />
     <Compile Include="Assets/Scripts/UpgradeController.cs" />
     <Compile Include="Assets/Scripts/UI/MenuSpritePlaceholder.cs" />
+    <Compile Include="Assets/Scripts/Level/JourneyStage.cs" />
     <Compile Include="Assets/Scripts/Gameplay/MusicSheetDefinition.cs" />
     <Compile Include="Assets/Scripts/Level/LevelManager.cs" />
     <Compile Include="Assets/Scripts/UI/MenuSliderValue.cs" />
@@ -69,6 +71,7 @@
     <Compile Include="Assets/Scripts/UI/MainMenu/StoryIntroData.cs" />
     <Compile Include="Assets/Scripts/UI/Settings/SettingsController.cs" />
     <Compile Include="Assets/Scripts/Core/AchievementManager.cs" />
+    <Compile Include="Assets/Scripts/Level/JourneyProgress.cs" />
     <Compile Include="Assets/Scripts/Gameplay/PlayerController.cs" />
     <Compile Include="Assets/Scripts/UI/MainMenu/MainMenuController.cs" />
     <Compile Include="Assets/Scripts/Save/MenuSaveService.cs" />
@@ -84,9 +87,12 @@
     <Compile Include="Assets/Scripts/Core/GameSettingsObject.cs" />
     <Compile Include="Assets/Scripts/Audio/AudioManager.cs" />
     <Compile Include="Assets/Scripts/Gameplay/MusicSheetCatalog.cs" />
+    <Compile Include="Assets/Scripts/Gameplay/NoteEnemyRoster.cs" />
     <Compile Include="Assets/Scripts/Core/GameSettings.cs" />
     <Compile Include="Assets/Scripts/UI/MenuStatus.cs" />
     <Compile Include="Assets/Scripts/UI/Pause/IllustratedGameOverController.cs" />
+    <Compile Include="Assets/Scripts/UI/JourneyMapController.cs" />
+    <Compile Include="Assets/Scripts/UI/TutorialCompletionWindow.cs" />
     <Compile Include="Assets/Scripts/Cardabilitycontroller.cs" />
     <Compile Include="Assets/Scripts/UI/Pause/PauseSceneLauncher.cs" />
     <Compile Include="Assets/Scripts/UI/MainMenu/SaveSlotSelectionController.cs" />

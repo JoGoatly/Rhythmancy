@@ -14,6 +14,13 @@ namespace RhythmWitchClone.Save
         public static bool SaveCurrent(int slot)
         {
             LastError = null;
+            if (SceneManager.GetActiveScene().name == JourneyProgress.MapScene)
+            {
+                var mapData = new SaveData { exists = true, sceneName = JourneyProgress.MapScene };
+                GameSession.WriteToSaveData(mapData);
+                if (!SaveSystem.Save(slot, mapData)) { LastError=SaveSystem.LastError; return false; }
+                GameSession.SelectSaveSlot(slot); return true;
+            }
             var data = new SaveData { exists = true, sceneName = SceneManager.GetActiveScene().name };
             var player = Object.FindFirstObjectByType<PlayerController>();
             if (player == null) { LastError = "Kein aktiver Spieler zum Speichern vorhanden."; return false; }
@@ -37,6 +44,7 @@ namespace RhythmWitchClone.Save
             var data = SaveSystem.Load(slot);
             if (!data.exists) { LastError = "Dieser Speicherplatz ist leer oder fehlerhaft."; return false; }
             string scene = string.IsNullOrEmpty(data.sceneName) ? legacyScene : data.sceneName;
+            if (scene == "SafeZone" || scene == "Shop") scene = JourneyProgress.MapScene;
             if (scene == "Menü" || scene == "MainMenu" || scene == "PauseMenu" || !Application.CanStreamedLevelBeLoaded(scene))
             { LastError = "Die gespeicherte Spielszene ist nicht in den Build-Einstellungen verfügbar: " + scene; return false; }
             GameSession.SelectSaveSlot(slot);

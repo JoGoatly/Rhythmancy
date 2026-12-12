@@ -192,6 +192,17 @@ namespace RhythmWitchClone.Levels
 
         private void OpenUpgradePanel()
         {
+            if (UnityEngine.Application.CanStreamedLevelBeLoaded("Shop"))
+            {
+                if (GameSession.SelectedSaveSlot >= 0 &&
+                    !RhythmWitchClone.Save.MenuSaveService.SaveCurrent(GameSession.SelectedSaveSlot))
+                {
+                    Debug.LogError(RhythmWitchClone.Save.MenuSaveService.LastError);
+                    return;
+                }
+                UnityEngine.SceneManagement.SceneManager.LoadScene("Shop");
+                return;
+            }
             if (keyPromptUI != null) keyPromptUI.SetActive(false);
             if (upgradePanel != null) upgradePanel.SetActive(true);
             if (beatLane != null) beatLane.SetActive(false);

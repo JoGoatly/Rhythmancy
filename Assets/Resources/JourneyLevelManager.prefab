@@ -1,0 +1,220 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4330222922039594991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 264556722133615310}
+  - component: {fileID: 1802964651972529652}
+  m_Layer: 0
+  m_Name: JourneyLevelManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &264556722133615310
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330222922039594991}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1802964651972529652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330222922039594991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 430c7cc1721cf314699c11b240e3f876, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chapters:
+  - chapterName: Kapitel 1
+    sceneName: Tutorial Level
+    levels:
+    - levelName: Basics 1
+      enemies:
+      - enemyPrefab: {fileID: 2781122862677714322, guid: f81c5e4818bab8a49a2d8203b390b60b, type: 3}
+        count: 1
+    - levelName: Basics 2
+      enemies:
+      - enemyPrefab: {fileID: 2781122862677714322, guid: f81c5e4818bab8a49a2d8203b390b60b, type: 3}
+        count: 2
+    - levelName: Basics 3
+      enemies:
+      - enemyPrefab: {fileID: 2781122862677714322, guid: f81c5e4818bab8a49a2d8203b390b60b, type: 3}
+        count: 3
+    mapSettings:
+      autoDetectGround: 1
+      mapCenter: {x: 0, y: 0, z: 0}
+      mapSize: {x: 40, y: 40}
+      clearRadiusAroundPlayer: 4
+      enemyMinDistanceFromPlayer: 8
+      objectClearance: 1.5
+      addOuterWall: 1
+      bottomBoundaryOffset: 3
+      treeSprites:
+      - {fileID: 21300000, guid: 0b8a3df0d4837d146a4816cc5315aa3c, type: 3}
+      forestDepth: 6
+      treeSpacing: 1.5
+      treeRandomOffset: 0.8
+      forestEdgeWaviness: 0.6
+      forestEdgeNoiseScale: 0.12
+      forestEdgeDensity: 0.4
+      treeHeightRange: {x: 3, y: 6}
+      treeTrunkRadius: 0.4
+      treeColliderHeight: 3
+      rockSprites:
+      - {fileID: 21300000, guid: d679857323f065a4e81b35fd5bb0c05b, type: 3}
+      - {fileID: 21300000, guid: 0c2d5d76496dd36408964e32f9d5cd6f, type: 3}
+      - {fileID: 21300000, guid: bf740e2cd5c5ba84fa0d4f327a853bce, type: 3}
+      rockCount: 15
+      rockHeightRange: {x: 0.3, y: 1}
+      bushSprites:
+      - {fileID: 21300000, guid: 0eed40fe7f06a2f4e98149dd176d48f3, type: 3}
+      - {fileID: 21300000, guid: 532307e2e4cfd2741832df0ae96c06d7, type: 3}
+      - {fileID: 21300000, guid: ef4448a7a05983f4ca18093758288c0b, type: 3}
+      bushCount: 25
+      bushHeightRange: {x: 0.5, y: 1.6}
+      bushSpeedMultiplier: 0.5
+      bushSlowAreaSize: 0.8
+      brightnessRange: {x: 0.75, y: 1}
+  - chapterName: Kapitel 2
+    sceneName: 
+    levels:
+    - levelName: 
+      enemies: []
+    - levelName: 
+      enemies: []
+    - levelName: 
+      enemies: []
+    - levelName: 
+      enemies: []
+    - levelName: 
+      enemies: []
+    mapSettings:
+      autoDetectGround: 1
+      mapCenter: {x: 0, y: 0, z: 0}
+      mapSize: {x: 40, y: 40}
+      clearRadiusAroundPlayer: 4
+      enemyMinDistanceFromPlayer: 8
+      objectClearance: 1.5
+      addOuterWall: 1
+      bottomBoundaryOffset: 3
+      treeSprites:
+      - {fileID: 21300000, guid: 0b8a3df0d4837d146a4816cc5315aa3c, type: 3}
+      forestDepth: 6
+      treeSpacing: 1.5
+      treeRandomOffset: 0.8
+      forestEdgeWaviness: 0.6
+      forestEdgeNoiseScale: 0.12
+      forestEdgeDensity: 0.4
+      treeHeightRange: {x: 3, y: 6}
+      treeTrunkRadius: 0.4
+      treeColliderHeight: 3
+      rockSprites:
+      - {fileID: 21300000, guid: d679857323f065a4e81b35fd5bb0c05b, type: 3}
+      rockCount: 15
+      rockHeightRange: {x: 0.3, y: 1}
+      bushSprites:
+      - {fileID: 21300000, guid: 0eed40fe7f06a2f4e98149dd176d48f3, type: 3}
+      bushCount: 25
+      bushHeightRange: {x: 0.5, y: 1.6}
+      bushSpeedMultiplier: 0.5
+      bushSlowAreaSize: 0.8
+      brightnessRange: {x: 0.75, y: 1}
+  tutorialEnemyVariants:
+  - {fileID: 2781122862677714322, guid: f81c5e4818bab8a49a2d8203b390b60b, type: 3}
+  - {fileID: 2663329692511131338, guid: e6de9203764fe041f9a2673f90f44518, type: 3}
+  - {fileID: 4402469075812788469, guid: 44731cc5ca570470fac6f3796c6f5ad1, type: 3}
+  - {fileID: 1035901604687110766, guid: b028d813a27b2a5219ddb08cd218ead3, type: 3}
+  environmentScenes:
+  - sceneName: SafeZone
+    mapSettings:
+      autoDetectGround: 1
+      mapCenter: {x: 0, y: 0, z: 0}
+      mapSize: {x: 40, y: 40}
+      clearRadiusAroundPlayer: 4
+      enemyMinDistanceFromPlayer: 8
+      objectClearance: 1.5
+      addOuterWall: 1
+      bottomBoundaryOffset: 3
+      treeSprites:
+      - {fileID: 21300000, guid: 0b8a3df0d4837d146a4816cc5315aa3c, type: 3}
+      forestDepth: 6
+      treeSpacing: 1.5
+      treeRandomOffset: 0.8
+      forestEdgeWaviness: 0.6
+      forestEdgeNoiseScale: 0.12
+      forestEdgeDensity: 0.4
+      treeHeightRange: {x: 3, y: 6}
+      treeTrunkRadius: 0.4
+      treeColliderHeight: 3
+      rockSprites:
+      - {fileID: 21300000, guid: d679857323f065a4e81b35fd5bb0c05b, type: 3}
+      - {fileID: 21300000, guid: 0c2d5d76496dd36408964e32f9d5cd6f, type: 3}
+      - {fileID: 21300000, guid: bf740e2cd5c5ba84fa0d4f327a853bce, type: 3}
+      rockCount: 15
+      rockHeightRange: {x: 0.3, y: 1}
+      bushSprites:
+      - {fileID: 21300000, guid: 0eed40fe7f06a2f4e98149dd176d48f3, type: 3}
+      - {fileID: 21300000, guid: 532307e2e4cfd2741832df0ae96c06d7, type: 3}
+      - {fileID: 21300000, guid: ef4448a7a05983f4ca18093758288c0b, type: 3}
+      bushCount: 25
+      bushHeightRange: {x: 0.5, y: 1.6}
+      bushSpeedMultiplier: 0.5
+      bushSlowAreaSize: 0.8
+      brightnessRange: {x: 0.75, y: 1}
+  - sceneName: Tutorial
+    mapSettings:
+      autoDetectGround: 1
+      mapCenter: {x: 0, y: 0, z: 0}
+      mapSize: {x: 40, y: 40}
+      clearRadiusAroundPlayer: 4
+      enemyMinDistanceFromPlayer: 8
+      objectClearance: 1.5
+      addOuterWall: 1
+      bottomBoundaryOffset: 3
+      treeSprites:
+      - {fileID: 21300000, guid: 0b8a3df0d4837d146a4816cc5315aa3c, type: 3}
+      forestDepth: 6
+      treeSpacing: 1.5
+      treeRandomOffset: 0.8
+      forestEdgeWaviness: 0.6
+      forestEdgeNoiseScale: 0.12
+      forestEdgeDensity: 0.4
+      treeHeightRange: {x: 3, y: 6}
+      treeTrunkRadius: 0.4
+      treeColliderHeight: 3
+      rockSprites:
+      - {fileID: 21300000, guid: d679857323f065a4e81b35fd5bb0c05b, type: 3}
+      - {fileID: 21300000, guid: 0c2d5d76496dd36408964e32f9d5cd6f, type: 3}
+      - {fileID: 21300000, guid: bf740e2cd5c5ba84fa0d4f327a853bce, type: 3}
+      rockCount: 15
+      rockHeightRange: {x: 0.3, y: 1}
+      bushSprites:
+      - {fileID: 21300000, guid: 0eed40fe7f06a2f4e98149dd176d48f3, type: 3}
+      - {fileID: 21300000, guid: 532307e2e4cfd2741832df0ae96c06d7, type: 3}
+      - {fileID: 21300000, guid: ef4448a7a05983f4ca18093758288c0b, type: 3}
+      bushCount: 25
+      bushHeightRange: {x: 0.5, y: 1.6}
+      bushSpeedMultiplier: 0.5
+      bushSlowAreaSize: 0.8
+      brightnessRange: {x: 0.75, y: 1}
+  propMaterial: {fileID: 0}

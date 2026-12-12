@@ -145,8 +145,11 @@ namespace RhythmWitchClone.Gameplay
         }
 #endif
 
+        private bool IsSafeZone => gameObject.scene.name == "SafeZone";
+
         private void Start()
         {
+            if (IsSafeZone) { SetActive(false); return; }
             _player = GetComponent<PlayerController>();
 
             if (laneContainer != null)
@@ -182,6 +185,11 @@ namespace RhythmWitchClone.Gameplay
         /// </summary>
         public void SetActive(bool isActive)
         {
+            if (IsSafeZone)
+            {
+                isActive = false;
+                if (laneContainer != null) laneContainer.gameObject.SetActive(false);
+            }
             enabled = isActive;
 
             foreach (LaneNote note in _notes)

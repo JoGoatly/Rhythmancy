@@ -29,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 1261355842779595863}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0.75, z: 0}
+  m_LocalScale: {x: 1.2190082, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7500371639496190398}
@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: f615a64948f5aad749b140dc1c5d0485, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -105,7 +105,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -122,12 +122,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e06110dd3cd934c4b8617c7a9a4f804e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  texture: {fileID: 2800000, guid: febea12aa4b37f3489a28f4bfcbf3569, type: 3}
+  texture: {fileID: 2800000, guid: 9f6bab04b8339d997a9df0c37ed90baf, type: 3}
   targetCamera: {fileID: 0}
   matchCameraRotation: 1
   enableMovementTilt: 1
   tiltAmplitudeDegrees: 6
-  tiltFrequency: 8
+  tiltFrequency: 6
   tiltSmoothSpeed: 10
 --- !u!1 &2781122862677714322
 GameObject:
@@ -156,7 +156,7 @@ Transform:
   m_GameObject: {fileID: 2781122862677714322}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.223617, y: 0.59, z: -4.054059}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -181,13 +181,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
+  m_Height: 1.5
+  m_Radius: 0.3413223
   m_SlopeLimit: 45
-  m_StepOffset: 0.3
+  m_StepOffset: 0.25
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.5, z: 0}
+  m_Center: {x: 0, y: 0.75, z: 0}
 --- !u!114 &141939077866505486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200,11 +200,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf8831557753f824fb053ca0b2e71ae5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 3
+  moveSpeed: 1.6
   gravity: -9.81
-  attackRange: 1.5
+  attackRange: 0.9913223
   damage: 10
-  attackCooldown: 1
+  attackCooldown: 1.2
   knockbackForce: 6
   knockbackDuration: 0.25
   maxHealth: 50
@@ -226,4 +226,4 @@ MonoBehaviour:
   hitShakeDuration: 0.2
   hitStaggerDuration: 0.2
   deathAnimationDuration: 0.4
-  visualTransform: {fileID: 0}
+  visualTransform: {fileID: 225450951106859437}
