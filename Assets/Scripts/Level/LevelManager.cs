@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using RhythmWitchClone.Audio;
 using RhythmWitchClone.Core;
 using RhythmWitchClone.Gameplay;
 
@@ -47,6 +48,19 @@ namespace RhythmWitchClone.Levels
             public string levelName;
             [Tooltip("Gegner, die beim Start dieses Levels zufällig im Spielfeld verteilt werden.")]
             public List<EnemySpawn> enemies = new List<EnemySpawn>();
+
+            [Header("Musik & Beatmap (optional)")]
+            [Tooltip("Song dieses Levels (WAV/OGG). Leer = normale Musik der Szene / Playlist.")]
+            public AudioClip song;
+            [Tooltip("Beatmap-Datei (.json aus dem Beatmap-Editor) passend zum Song. Leer = Song läuft, " +
+                     "aber die Noten kommen wie bisher gleichmäßig/zufällig.")]
+            public TextAsset beatmapJson;
+            [Tooltip("AN = Song + Beatmap wiederholen sich, bis das Level geschafft ist (empfohlen). " +
+                     "AUS = nach dem Song kommen wieder normale Zufallsnoten, ohne Musik.")]
+            public bool loopSong = true;
+            [Tooltip("Welche Taste eine Note verlangt. Automatisch: Beatmap mit 1 Spur = zufällige Tasten, " +
+                     "mit mehreren Spuren = Spur 1 ist die 1. Taste der Lane-Keys-Liste, Spur 2 die 2. usw.")]
+            public BeatLaneController.BeatmapKeyMode keyMode = BeatLaneController.BeatmapKeyMode.Automatic;
         }
 
         [Serializable]
@@ -206,21 +220,21 @@ namespace RhythmWitchClone.Levels
             var template = chapters.Find(c => c.sceneName == "Tutorial Level");
             if (template == null) return;
             var roster = Resources.Load<NoteEnemyRoster>("NoteEnemyRoster");
-            for (int stage=1; stage<5; stage++)
+            for (int stage = 1; stage < 5; stage++)
             {
-                if (chapters.Exists(c=>c.sceneName == JourneyProgress.Scenes[stage])) continue;
-                var chapter = new Chapter { chapterName=JourneyProgress.Names[stage], sceneName=JourneyProgress.Scenes[stage], mapSettings=JsonUtility.FromJson<MapSettings>(JsonUtility.ToJson(template.mapSettings)) };
-                var level = new Level { levelName=chapter.chapterName };
-                for(int type=0; type<4; type++)
-                    level.enemies.Add(new EnemySpawn { enemyPrefab=roster.prefabs[type], count=type==3 ? stage : stage+1 });
+                if (chapters.Exists(c => c.sceneName == JourneyProgress.Scenes[stage])) continue;
+                var chapter = new Chapter { chapterName = JourneyProgress.Names[stage], sceneName = JourneyProgress.Scenes[stage], mapSettings = JsonUtility.FromJson<MapSettings>(JsonUtility.ToJson(template.mapSettings)) };
+                var level = new Level { levelName = chapter.chapterName };
+                for (int type = 0; type < 4; type++)
+                    level.enemies.Add(new EnemySpawn { enemyPrefab = roster.prefabs[type], count = type == 3 ? stage : stage + 1 });
                 chapter.levels.Add(level); chapters.Add(chapter);
             }
         }
         public void LoadJourneyStage(int stage)
         {
             if (!JourneyProgress.Unlocked(stage)) return;
-            int chapter=chapters.FindIndex(c=>c.sceneName==JourneyProgress.Scenes[stage]);
-            if(chapter>=0) LoadLevel(chapter,0);
+            int chapter = chapters.FindIndex(c => c.sceneName == JourneyProgress.Scenes[stage]);
+            if (chapter >= 0) LoadLevel(chapter, 0);
         }
 
         private void OnValidate()
@@ -408,6 +422,34 @@ namespace RhythmWitchClone.Levels
             {
                 SpawnEnemies(chapter.levels[CurrentLevelIndex], chapter.mapSettings, root.transform, playerPosition);
             }
+
+            StartLevelMusic(chapter.levels[CurrentLevelIndex], player);
+        }
+
+        /// <summary>
+        /// Song + Beatmap des Levels starten. Mit Beatmap übernimmt die Beat-Lane den Start der
+        /// Musik (nach einer kurzen Vorlaufzeit, damit die ersten Noten ganz von rechts kommen).
+        /// Ohne Beatmap läuft nur der Song, die Noten bleiben wie bisher.
+        /// </summary>
+        private void StartLevelMusic(Level level, PlayerController player)
+        {
+            if (level.song == null)
+            {
+                if (level.beatmapJson != null)
+                    Debug.LogWarning($"LevelManager: Level '{level.levelName}' hat eine Beatmap, aber keinen Song - Beatmap wird ignoriert.");
+                return;
+            }
+
+            if (level.beatmapJson != null)
+            {
+                BeatLaneController lane = player != null ? player.GetComponent<BeatLaneController>() : null;
+                if (lane == null) lane = FindFirstObjectByType<BeatLaneController>();
+                if (lane != null && lane.StartBeatmap(level.beatmapJson.text, level.song, level.loopSong, level.keyMode)) return;
+
+                Debug.LogWarning($"LevelManager: Beatmap von Level '{level.levelName}' konnte nicht gestartet werden - spiele nur den Song.");
+            }
+
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelMusic(level.song, level.loopSong);
         }
 
         private IEnumerator RunTutorialWaves(Level level, MapSettings map, Transform root, PlayerController player)
