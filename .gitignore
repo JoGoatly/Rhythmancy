@@ -1,3 +1,13 @@
+**/Library/
+**/Temp/
+**/Logs/
+**/UserSettings/
+**/Obj/
+**/Build/
+**/Builds/
 **/PackageCache/
 **/Artifacts/
 .vs/
+*.csproj
+*.sln
+*.slnx

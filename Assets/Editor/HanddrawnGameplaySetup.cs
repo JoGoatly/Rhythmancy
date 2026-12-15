@@ -191,7 +191,6 @@ namespace RhythmWitchClone.EditorTools
                 var array = key.FindPropertyRelative("noteAuraImages"); array.arraySize=notes.Length;
                 for(int n=0;n<notes.Length;n++) array.GetArrayElementAtIndex(n).objectReferenceValue=notes[n];
             }
-            laneData.FindProperty("visibleNoteCount").intValue = 4;
             laneData.ApplyModifiedPropertiesWithoutUndo();
 
             var fan = Rect("Sheet Music",hud,new Vector2(1,0),new Vector2(-320,220),new Vector2(500,370));
@@ -367,7 +366,7 @@ namespace RhythmWitchClone.EditorTools
             canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1;
             Canvas.ForceUpdateCanvases();
             Invoke(lane, "Start"); Invoke(lane, "UpdateNotePositionsAndAnimation");
-            if (Ref<RectTransform>(lane,"laneContainer").GetComponentsInChildren<Image>().Count(i=>i.name.StartsWith("Note_"))!=4) throw new Exception("Four visible notes required");
+            if (Ref<RectTransform>(lane,"laneContainer").GetComponentsInChildren<Image>().Count(i=>i.name.StartsWith("Note_"))!=8) throw new Exception("Eight visible notes required");
             Invoke(cards, "Start");
             Ref<Slider>(player,"healthSlider").normalizedValue=1;
             Ref<Slider>(cards,"manaBarSlider").normalizedValue=1;
@@ -417,7 +416,7 @@ namespace RhythmWitchClone.EditorTools
             camera.transform.position=center+new Vector3(0,55,-38.5f); camera.orthographicSize=29;
             Capture(camera,rt,"Captures/forest-map.png");
             camera.targetTexture=null; rt.Release(); Object.DestroyImmediate(rt);
-            File.WriteAllText("Captures/gameplay-tests.txt", "PASS: eight assigned letters in all three scenes; four visible notes; DEF/ATK/SPC foreground switching, enlargement and preserved fan angles; illustrated HP/mana at 50% and 100%; SPC rejection feedback at 99% and actual shockwave creation/mana consumption at 100%; serialized map and HUD. Editor preview checks, not a full Play Mode test.\n");
+            File.WriteAllText("Captures/gameplay-tests.txt", "PASS: eight assigned letters in all three scenes; eight visible notes; DEF/ATK/SPC foreground switching, enlargement and preserved fan angles; illustrated HP/mana at 50% and 100%; SPC rejection feedback at 99% and actual shockwave creation/mana consumption at 100%; serialized map and HUD. Editor preview checks, not a full Play Mode test.\n");
             Debug.Log("HANDDRAWN_PREVIEW_OK: foreground selection and scene rendering checked.");
         }
         static void AssertFront(CardAbilityController cards,string field)

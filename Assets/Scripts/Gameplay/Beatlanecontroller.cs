@@ -50,14 +50,13 @@ namespace RhythmWitchClone.Gameplay
         }
 
         [Header("Tasten")]
-        [Tooltip("Ein Eintrag = ein Zeichen mit Icon + eigener Noten-Aura-Bilderliste. Alle Einträge bilden den Zufallspool für die Spur.")]
+        [Tooltip("Ein Eintrag = ein Zeichen mit Icon + eigener Noten-Aura-Bilderliste. Reihenfolge bestimmt die Reihenfolge in der Spur.")]
         [SerializeField] private List<LaneKeyDefinition> laneKeys = new List<LaneKeyDefinition>();
 
         [Header("Spur (UI)")]
         [Tooltip("RectTransform im Canvas mit Pivot/Anchor links-mittig (0, 0.5) - markiert die volle Breite der Spur.")]
         [SerializeField] private RectTransform laneContainer;
         [SerializeField] private float noteIconSize = 64f;
-        [SerializeField, Range(2, 8)] private int visibleNoteCount = 4;
 
         [Header("Ziel-Markierung (manuell im Editor platziert)")]
         [Tooltip("Selbst gebautes/positioniertes RectTransform als Kind von 'Lane Container', das die Hit-Zone markiert. Die X-Position bestimmt automatisch, wo getroffen werden muss - einfach im Editor an die gewünschte Stelle ziehen.")]
@@ -65,9 +64,29 @@ namespace RhythmWitchClone.Gameplay
 
         [Header("Takt")]
         [Tooltip("Schläge pro Minute. Die Geschwindigkeit wird automatisch so berechnet, dass bei gleichmäßigem Tastendruck exakt in diesem Takt IMMER eine Note auf der Hit-Zone steht - unabhängig von der Tasten-Anzahl.")]
-        [SerializeField] private float beatsPerMinute = 40f;
-        [Tooltip("Abstände in Taktschlägen; leer = gleichmäßiger Takt. Beispiel: 1, 2, 1, 3.")]
-        [SerializeField] private float[] beatSpacingPattern = new float[0];
+        [SerializeField] private float beatsPerMinute = 120f;
+
+        [Header("Musik-Sync")]
+        [Tooltip("AN = die Noten laufen nicht mehr nach eigener Uhr, sondern exakt nach der Abspielposition der " +
+                 "aktuellen Musik (AudioManager). Jede Note trifft die Hit-Zone genau auf einem Schlag des Songs. " +
+                 "Beats Per Minute muss dafür dem Tempo des Songs entsprechen.")]
+        [SerializeField] private bool syncToMusic;
+        [Tooltip("Zeitpunkt (Sekunden) des ersten Schlags im Song. Zum Feinjustieren: Kommen die Noten zu früh " +
+                 "an der Hit-Zone an, Wert erhöhen - kommen sie zu spät, Wert verringern (auch negativ möglich).")]
+        [SerializeField] private float musicBeatOffset;
+
+        [Header("Beatmap (startet der LevelManager, wenn beim Level Song + Beatmap-JSON eingetragen sind)")]
+        [Tooltip("Sekunden, die eine Note vom rechten Rand bis zur Hit-Zone braucht. Kleiner = Noten schneller und weiter auseinander.")]
+        [SerializeField] private float beatmapNoteTravelTime = 2f;
+        [Tooltip("Feinjustierung in Sekunden: Kommen die Noten zu FRÜH an der Hit-Zone an (vor dem Schlag), Wert erhöhen " +
+                 "(z.B. 0.03) - kommen sie zu SPÄT, Wert verringern (auch negativ möglich).")]
+        [SerializeField] private float beatmapOffset;
+        [Tooltip("Mindestens so viele Sekunden Stille vor dem Song, damit man sich auf die ersten Noten einstellen kann.")]
+        [SerializeField] private float beatmapStartDelay = 1f;
+        [Tooltip("Höhe des Halte-Balkens bei langen Noten (Anteil der Icon-Größe).")]
+        [SerializeField, Range(0.1f, 1f)] private float holdTailHeight = 0.35f;
+        [Tooltip("So viele Sekunden vor dem Ende einer Halte-Note darf man schon loslassen, ohne dass es als Fehler zählt.")]
+        [SerializeField] private float holdReleaseTolerance = 0.12f;
 
         [Header("Genauigkeit")]
         [Tooltip("Ab welchem Anteil der halben Icon-Größe (0-1) ein Treffer noch als 'Perfekt' zählt (0 = exakte Mitte).")]
@@ -107,6 +126,15 @@ namespace RhythmWitchClone.Gameplay
         private readonly List<LaneNote> _notes = new List<LaneNote>();
         private float _currentBasePosition;
         private float _moveSpeed;
+        private float _speedMultiplier = 1f; // z.B. Endlos-Modus: wird pro Welle schneller
+
+        // Musik-Sync: Schläge aus früheren Song-Durchläufen (damit die Noten beim Loop nicht springen)
+        private float _musicLoopBeats;
+        private float _lastSongBeats;
+        private AudioClip _lastSyncedClip;
+
+        /// <summary>True, wenn die Noten gerade der Musik folgen (Sync an UND es läuft Musik).</summary>
+        public bool IsSyncedToMusic => syncToMusic && GetSyncMusicSource() != null;
         private float _laneLength;
         private PlayerController _player; // für den Projektil-Abschuss bei Treffer, automatisch vom selben GameObject geholt
         private KeyControl[] _resolvedKeyControls;
@@ -145,11 +173,8 @@ namespace RhythmWitchClone.Gameplay
         }
 #endif
 
-        private bool IsSafeZone => gameObject.scene.name == "SafeZone";
-
         private void Start()
         {
-            if (IsSafeZone) { SetActive(false); return; }
             _player = GetComponent<PlayerController>();
 
             if (laneContainer != null)
@@ -173,9 +198,15 @@ namespace RhythmWitchClone.Gameplay
 
         private void Update()
         {
-            if (Time.timeScale <= 0f) return;
-            UpdateNotePositionsAndAnimation();
-            HandleHitInput();
+            if (_beatmapActive)
+            {
+                UpdateBeatmap();
+            }
+            else
+            {
+                UpdateNotePositionsAndAnimation();
+                HandleHitInput();
+            }
             UpdateFeedbackText();
         }
 
@@ -183,18 +214,53 @@ namespace RhythmWitchClone.Gameplay
         /// Blendet die Spur (Noten + Ziel-Linie) komplett ein/aus und pausiert die komplette
         /// Logik dieses Skripts (z.B. während die Level-/Upgrade-Auswahl in der Safe Zone offen ist).
         /// </summary>
+        // 0 = alle Tasten aus laneKeys; sonst nur die ersten N (z.B. Endlos-Modus: anfangs wenige Tasten).
+        private int _activeKeyCount;
+
+        /// <summary>Anzahl der aktuell benutzten Tasten (die ersten N aus der Lane-Keys-Liste).</summary>
+        public int ActiveKeyCount => _activeKeyCount > 0 ? Mathf.Min(_activeKeyCount, laneKeys.Count) : laneKeys.Count;
+        public int TotalKeyCount => laneKeys.Count;
+
+        /// <summary>
+        /// Begrenzt die zufällig vorkommenden Tasten auf die ersten "count" Einträge der Lane-Keys-Liste
+        /// (Reihenfolge im Inspector = Reihenfolge, in der neue Tasten dazukommen). 0 = alle.
+        /// Noten mit einer Taste, die gerade nicht mehr erlaubt ist, bekommen sofort eine neue.
+        /// </summary>
+        /// <summary>Tempo-Faktor für die Noten (1 = normal, 1.3 = 30 % schneller). Wirkt sofort.</summary>
+        public void SetSpeedMultiplier(float multiplier)
+        {
+            _speedMultiplier = Mathf.Max(0.1f, multiplier);
+        }
+
+        public float SpeedMultiplier => _speedMultiplier;
+
+        public void SetActiveKeyCount(int count)
+        {
+            _activeKeyCount = Mathf.Max(0, count);
+            foreach (LaneNote note in _notes)
+            {
+                if (note.KeyIndex >= ActiveKeyCount) AssignRandomKey(note);
+            }
+
+            foreach (BeatmapLaneNote note in _beatmapNotes)
+            {
+                if (note.State == BeatmapNoteState.Waiting && note.KeyIndex >= ActiveKeyCount)
+                    ApplyBeatmapKey(note, Random.Range(0, ActiveKeyCount));
+            }
+        }
+
         public void SetActive(bool isActive)
         {
-            if (IsSafeZone)
-            {
-                isActive = false;
-                if (laneContainer != null) laneContainer.gameObject.SetActive(false);
-            }
             enabled = isActive;
 
             foreach (LaneNote note in _notes)
             {
                 if (note.Transform != null) note.Transform.gameObject.SetActive(isActive);
+            }
+
+            foreach (BeatmapLaneNote note in _beatmapNotes)
+            {
+                if (note.Root != null) note.Root.gameObject.SetActive(isActive);
             }
 
             if (hitZoneMarker != null) hitZoneMarker.gameObject.SetActive(isActive);
@@ -218,6 +284,7 @@ namespace RhythmWitchClone.Gameplay
             }
             _notes.Clear();
 
+            if (_beatmapActive) return; // die Beatmap bestimmt die Noten selbst
             SpawnNotes();
         }
 
@@ -225,32 +292,18 @@ namespace RhythmWitchClone.Gameplay
         {
             if (laneKeys.Count == 0 || laneContainer == null) return;
 
-            // Sichtbare Kacheln und der Pool der acht möglichen Buchstaben sind unabhängig.
-            int count = Mathf.Clamp(visibleNoteCount, 2, 8);
+            // Anzahl = einfach alle konfigurierten Tasten, keine Begrenzung/Upgrade-Kopplung mehr.
+            int count = laneKeys.Count;
 
-            // Auch beim kürzesten Beat-Abstand bleibt Platz zwischen den Kacheln.
-            float spacingSum = 0f;
-            float minSpacing = float.MaxValue;
-            for (int i = 0; i < count; i++)
-            {
-                spacingSum += GetBeatSpacing(i);
-                minSpacing = Mathf.Min(minSpacing, GetBeatSpacing(i));
-            }
-            laneContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
-                Mathf.Max(laneContainer.rect.width, (noteIconSize + 20f) * spacingSum / minSpacing));
             _laneLength = laneContainer.rect.width;
 
-            // Ein Umlauf enthält die Summe der Abstände in Beats. Dadurch bleiben auch
-            // unterschiedliche Pausen auf dem BPM-Raster, einschließlich des letzten Abstands.
-            float totalBeats = 0f;
-            for (int i = 0; i < count; i++) totalBeats += GetBeatSpacing(i);
-            _moveSpeed = (_laneLength / totalBeats) * (beatsPerMinute / 60f);
-            _currentBasePosition = 0f;
-            float elapsedBeats = 0f;
+            // Geschwindigkeit so berechnen, dass der Zeitabstand zwischen zwei aufeinanderfolgenden
+            // "Note steht auf der Hit-Zone"-Momenten exakt einer Taktlänge (60 / BPM Sekunden) entspricht.
+            _moveSpeed = (_laneLength / count) * (beatsPerMinute / 60f);
 
             for (int i = 0; i < count; i++)
             {
-                int keyIndex = Random.Range(0, laneKeys.Count); // welche Taste zuerst kommt, ist zufällig
+                int keyIndex = Random.Range(0, ActiveKeyCount); // welche Taste zuerst kommt, ist zufällig
 
                 GameObject noteObject = new GameObject($"Note_{i}", typeof(RectTransform), typeof(Image));
                 noteObject.transform.SetParent(laneContainer, worldPositionStays: false);
@@ -262,12 +315,10 @@ namespace RhythmWitchClone.Gameplay
                 rectTransform.sizeDelta = new Vector2(noteIconSize, noteIconSize);
 
                 Image image = noteObject.GetComponent<Image>();
-                image.preserveAspect = true;
                 image.raycastTarget = false; // Noten sollen keine UI-Klicks blockieren
                 image.sprite = laneKeys[keyIndex].icon;
 
-                float positionOffset = elapsedBeats / totalBeats * _laneLength;
-                elapsedBeats += GetBeatSpacing(i);
+                float positionOffset = i * (_laneLength / count);
 
                 _notes.Add(new LaneNote
                 {
@@ -281,17 +332,14 @@ namespace RhythmWitchClone.Gameplay
             }
         }
 
-        private float GetBeatSpacing(int index)
-        {
-            if (beatSpacingPattern == null || beatSpacingPattern.Length == 0) return 1f;
-            return Mathf.Max(1f, beatSpacingPattern[index % beatSpacingPattern.Length]);
-        }
-
         private void UpdateNotePositionsAndAnimation()
         {
             if (_laneLength <= 0f) return;
 
-            _currentBasePosition = Mathf.Repeat(_currentBasePosition + _moveSpeed * Time.deltaTime, _laneLength);
+            if (!TryUpdateBasePositionFromMusic())
+            {
+                _currentBasePosition = Mathf.Repeat(_currentBasePosition + _moveSpeed * _speedMultiplier * Time.deltaTime, _laneLength);
+            }
 
             float hitZonePosition = GetHitZonePosition();
 
@@ -305,19 +353,16 @@ namespace RhythmWitchClone.Gameplay
                 if (position < note.PreviousPosition)
                 {
                     AssignRandomKey(note);
-                    note.JudgedThisPass = false;
-                    note.IconImage.enabled = true;
                 }
                 note.PreviousPosition = position;
 
                 float xLocal = _laneLength - position; // position 0 (gerade gespawnt, rechts) -> x = laneLength (rechter Rand)
                 note.Transform.anchoredPosition = new Vector2(xLocal, note.Transform.anchoredPosition.y);
 
-                // Verpasste Noten verschwinden hinter dem Trefferfenster.
-                if (position > hitZonePosition + noteIconSize * 0.5f)
+                float delta = GetShortestDistance(position, hitZonePosition);
+                if (Mathf.Abs(delta) > noteIconSize * 0.5f)
                 {
-                    note.JudgedThisPass = true;
-                    note.IconImage.enabled = false;
+                    note.JudgedThisPass = false; // Note hat die Hit-Zone verlassen -> beim nächsten Durchgang wieder treffbar
                 }
 
                 UpdateHitAnimation(note);
@@ -333,7 +378,7 @@ namespace RhythmWitchClone.Gameplay
         {
             if (laneKeys.Count == 0) return;
 
-            int newKeyIndex = Random.Range(0, laneKeys.Count);
+            int newKeyIndex = Random.Range(0, ActiveKeyCount);
             note.KeyIndex = newKeyIndex;
 
             if (note.IconImage != null)
@@ -347,6 +392,51 @@ namespace RhythmWitchClone.Gameplay
         /// Berücksichtigung des Umlaufs (analog zu Mathf.DeltaAngle, nur für eine lineare Schleife
         /// statt Grad 0-360).
         /// </summary>
+        private AudioSource GetSyncMusicSource()
+        {
+            if (AudioManager.Instance == null) return null;
+            AudioSource source = AudioManager.Instance.MusicSource;
+            return source != null && source.clip != null && source.isPlaying ? source : null;
+        }
+
+        /// <summary>
+        /// Musik-Sync: Position der Noten direkt aus der Abspielzeit des Songs berechnen.
+        /// Jede Note steht genau dann auf der Hit-Zone, wenn im Song ein Schlag ist.
+        /// Wird der Song schneller abgespielt (pitch, z.B. Endlos-Modus), laufen die Noten automatisch mit.
+        /// False = kein Sync möglich (aus, keine Musik, pausiert) -> normale Bewegung.
+        /// </summary>
+        private bool TryUpdateBasePositionFromMusic()
+        {
+            if (!syncToMusic) return false;
+            AudioSource music = GetSyncMusicSource();
+            if (music == null) return false;
+            if (Time.timeScale <= 0f) return true; // pausiert: Noten bleiben stehen
+
+            // neuer Song -> Zählung zurücksetzen
+            if (music.clip != _lastSyncedClip)
+            {
+                _lastSyncedClip = music.clip;
+                _musicLoopBeats = 0f;
+                _lastSongBeats = 0f;
+            }
+
+            float songTime = music.timeSamples / (float)music.clip.frequency; // genauer als music.time
+            float songBeats = (songTime - musicBeatOffset) * beatsPerMinute / 60f;
+
+            // Song ist von vorne gestartet (Loop): bisherige Schläge aufaddieren, damit nichts springt
+            if (songBeats < _lastSongBeats - 1f)
+            {
+                _musicLoopBeats += Mathf.Ceil(_lastSongBeats);
+            }
+            _lastSongBeats = songBeats;
+
+            int count = Mathf.Max(1, _notes.Count);
+            float spacing = _laneLength / count;
+            float totalBeats = _musicLoopBeats + songBeats;
+            _currentBasePosition = Mathf.Repeat(GetHitZonePosition() + totalBeats * spacing, _laneLength);
+            return true;
+        }
+
         private float GetShortestDistance(float position, float target)
         {
             return Mathf.Repeat(position - target + _laneLength / 2f, _laneLength) - _laneLength / 2f;
@@ -422,54 +512,45 @@ namespace RhythmWitchClone.Gameplay
             return null;
         }
 
-        private void LateUpdate()
-        {
-            if (laneContainer == null || hitZoneMarker == null || Camera.main == null) return;
-            BillboardSprite visual = GetComponentInChildren<BillboardSprite>();
-            if (visual == null) return;
-            Renderer characterRenderer = visual.GetComponent<Renderer>();
-            if (characterRenderer == null) return;
-            Vector3 head = characterRenderer.bounds.center;
-            head.y = characterRenderer.bounds.max.y;
-            Vector3 screen = Camera.main.WorldToScreenPoint(head);
-            screen.y += 75f;
-            Canvas canvas = laneContainer.GetComponentInParent<Canvas>();
-            Camera uiCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay
-                ? canvas.worldCamera : null;
-            if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
-                laneContainer.parent as RectTransform, screen, uiCamera, out Vector3 target))
-                laneContainer.position += target - hitZoneMarker.position;
-        }
-
         private void HandleHitInput()
         {
             if (Keyboard.current == null || _laneLength <= 0f || _resolvedKeyControls == null) return;
 
             float hitZonePosition = GetHitZonePosition();
-            LaneNote next = null;
-            float nearest = float.MaxValue;
-            foreach (LaneNote note in _notes)
-            {
-                if (note.JudgedThisPass) continue;
-                float position = Mathf.Repeat(_currentBasePosition + note.PositionOffset, _laneLength);
-                float distance = hitZonePosition - position;
-                if (distance < -noteIconSize * 0.5f || distance >= nearest) continue;
-                nearest = distance;
-                next = note;
-            }
-            if (next == null) return;
-            KeyControl control = _resolvedKeyControls[next.KeyIndex];
-            if (control == null || !control.wasPressedThisFrame) return;
 
-            float ratio = Mathf.Abs(nearest) / (noteIconSize * 0.5f);
-            if (ratio <= 1f) RegisterHit(next, ratio);
-            else
+            for (int k = 0; k < laneKeys.Count; k++)
             {
-                next.JudgedThisPass = true;
-                ShowFeedback("Zu früh");
-                if (AudioManager.Instance != null) AudioManager.Instance.PlayMissHitSound();
+                KeyControl control = _resolvedKeyControls[k];
+                if (control == null || !control.wasPressedThisFrame) continue;
+
+                LaneNote bestCandidate = null;
+                float bestRatio = float.MaxValue;
+
+                foreach (LaneNote note in _notes)
+                {
+                    if (note.JudgedThisPass || note.KeyIndex != k) continue;
+
+                    float position = Mathf.Repeat(_currentBasePosition + note.PositionOffset, _laneLength);
+                    float absDistance = Mathf.Abs(GetShortestDistance(position, hitZonePosition));
+                    float ratio = absDistance / (noteIconSize * 0.5f); // 0 = exakte Mitte, 1 = gerade noch am Rand berührt
+
+                    if (ratio <= 1f && ratio < bestRatio)
+                    {
+                        bestRatio = ratio;
+                        bestCandidate = note;
+                    }
+                }
+
+                if (bestCandidate != null)
+                {
+                    RegisterHit(bestCandidate, bestRatio);
+                }
+                else
+                {
+                    ShowFeedback("Schlecht");
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlayMissHitSound();
+                }
             }
-            next.IconImage.enabled = false;
         }
 
         private void RegisterHit(LaneNote note, float hitRatio)
@@ -547,6 +628,548 @@ namespace RhythmWitchClone.Gameplay
             Color c = feedbackText.color;
             c.a = t;
             feedbackText.color = c;
+        }
+
+        // ------------------------------------------------------------------
+        // Beatmap-Modus: Noten kommen genau zu den Zeitpunkten aus einer JSON-Datei
+        // (aus dem Beatmap-Editor). Gestartet vom LevelManager, wenn beim Level ein Song
+        // und eine Beatmap eingetragen sind. Ohne Beatmap läuft alles wie bisher.
+        // ------------------------------------------------------------------
+
+        public enum BeatmapKeyMode
+        {
+            [InspectorName("Automatisch")] Automatic,
+            [InspectorName("Zufällige Tasten")] Random,
+            [InspectorName("Spur = Taste")] LaneIsKey
+        }
+
+        // Aufbau der JSON-Datei (Felder, die das Spiel nicht braucht, werden einfach ignoriert).
+        [System.Serializable]
+        public class BeatmapFile
+        {
+            public string title;
+            public float bpm;
+            public float offset;
+            public int lanes = 1;
+            public float length;
+            public List<BeatmapFileNote> notes = new List<BeatmapFileNote>();
+        }
+
+        [System.Serializable]
+        public class BeatmapFileNote
+        {
+            public float time;     // Sekunden ab Song-Anfang
+            public float beat;
+            public int lane;
+            public float duration; // > 0 = Halte-Note
+        }
+
+        private enum BeatmapNoteState { Waiting, Holding, Done, Missed }
+
+        private class BeatmapLaneNote
+        {
+            public RectTransform Root;
+            public RectTransform Icon;
+            public Image IconImage;
+            public RectTransform Tail;
+            public Image TailImage;
+            public int KeyIndex;
+            public double Time;     // Zeitpunkt inkl. Song-Wiederholungen
+            public float Duration;
+            public BeatmapNoteState State;
+            public bool Failed;     // Halte-Note zu früh losgelassen
+            public float FlashTimer;
+        }
+
+        private readonly List<BeatmapLaneNote> _beatmapNotes = new List<BeatmapLaneNote>();
+        private bool _beatmapActive;
+        private BeatmapFileNote[] _beatmapSource;
+        private AudioClip _beatmapSong;
+        private bool _beatmapLoop;
+        private bool _beatmapRandomKeys;
+        private double _beatmapClipLength;
+        private bool _beatmapMusicStarted;
+        private float _beatmapLeadIn;
+        private double _beatmapTime;          // aktuelle Song-Zeit, durchgehend über Wiederholungen
+        private int _beatmapLoopIndex;
+        private double _beatmapLastRawTime;
+        private int _beatmapNextIndex;
+        private int _beatmapNextLoop;
+        private bool _beatmapPausedMusic;
+        private float _beatmapPauseTimer;
+
+        /// <summary>True, solange die Noten aus einer Beatmap kommen.</summary>
+        public bool IsBeatmapActive => _beatmapActive;
+
+        /// <summary>Die Spur (RectTransform), in der die Noten laufen.</summary>
+        public RectTransform LaneContainer => laneContainer;
+
+        /// <summary>
+        /// Startet eine Beatmap: entfernt die normalen Noten, wartet kurz (Stille), startet dann
+        /// den Song über den AudioManager und lässt jede Note genau zu ihrem Zeitpunkt auf der
+        /// Hit-Zone ankommen. False = konnte nicht gestartet werden (Fehler in der Konsole).
+        /// </summary>
+        public bool StartBeatmap(string json, AudioClip song, bool loop, BeatmapKeyMode keyMode)
+        {
+            if (song == null || string.IsNullOrEmpty(json)) return false;
+            if (AudioManager.Instance == null)
+            {
+                Debug.LogWarning("BeatLaneController: Kein AudioManager in der Szene - Beatmap braucht ihn für den Song.");
+                return false;
+            }
+            if (laneKeys.Count == 0 || laneContainer == null) return false;
+
+            BeatmapFile file;
+            try
+            {
+                file = JsonUtility.FromJson<BeatmapFile>(json);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"BeatLaneController: Beatmap-JSON konnte nicht gelesen werden: {e.Message}");
+                return false;
+            }
+            if (file == null || file.notes == null || file.notes.Count == 0)
+            {
+                Debug.LogError("BeatLaneController: Die Beatmap enthält keine Noten.");
+                return false;
+            }
+
+            StopBeatmap(false);
+
+            // normale (gleichmäßige) Noten entfernen
+            foreach (LaneNote note in _notes)
+            {
+                if (note.Transform != null) Destroy(note.Transform.gameObject);
+            }
+            _notes.Clear();
+
+            Canvas.ForceUpdateCanvases();
+            _laneLength = laneContainer.rect.width;
+
+            file.notes.Sort((a, b) => a.time.CompareTo(b.time));
+            _beatmapSource = file.notes.ToArray();
+            _beatmapSong = song;
+            _beatmapLoop = loop;
+            _beatmapClipLength = song.samples / (double)song.frequency;
+            _beatmapRandomKeys = keyMode == BeatmapKeyMode.Random ||
+                                 (keyMode == BeatmapKeyMode.Automatic && file.lanes <= 1);
+            _beatmapLoopIndex = 0;
+            _beatmapLastRawTime = 0;
+            _beatmapNextIndex = 0;
+            _beatmapNextLoop = 0;
+            _beatmapMusicStarted = false;
+            _beatmapPausedMusic = false;
+            _beatmapPauseTimer = 0f;
+
+            // Vorlauf: Song erst starten, wenn auch die erste Note den ganzen Weg von rechts zurücklegen kann.
+            _beatmapLeadIn = Mathf.Max(beatmapStartDelay, GetBeatmapSpawnLeadTime() - _beatmapSource[0].time);
+            _beatmapTime = -_beatmapLeadIn - beatmapOffset;
+            AudioManager.Instance.StopMusic();
+
+            _beatmapActive = true;
+            Debug.Log($"BeatLaneController: Beatmap '{file.title}' gestartet - {_beatmapSource.Length} Noten, {file.lanes} Spur(en), " +
+                      (_beatmapRandomKeys ? "zufällige Tasten." : "Spur = Taste."));
+            return true;
+        }
+
+        /// <summary>Beendet die Beatmap. respawnNormalNotes = danach wieder die normalen, gleichmäßigen Noten.</summary>
+        public void StopBeatmap(bool respawnNormalNotes = true)
+        {
+            if (_beatmapPausedMusic && AudioManager.Instance != null) AudioManager.Instance.ResumeMusic();
+            _beatmapPausedMusic = false;
+
+            foreach (BeatmapLaneNote note in _beatmapNotes)
+            {
+                if (note.Root != null) Destroy(note.Root.gameObject);
+            }
+            _beatmapNotes.Clear();
+
+            bool wasActive = _beatmapActive;
+            _beatmapActive = false;
+
+            if (wasActive && respawnNormalNotes && _notes.Count == 0)
+            {
+                SpawnNotes();
+                if (!enabled)
+                {
+                    foreach (LaneNote note in _notes) note.Transform.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        private void UpdateBeatmap()
+        {
+            AudioManager audio = AudioManager.Instance;
+            if (audio == null || _laneLength <= 0f)
+            {
+                StopBeatmap();
+                return;
+            }
+            AudioSource music = audio.MusicSource;
+
+            // Pause (Pausenmenü): Song mit anhalten, sonst laufen Song und Noten danach auseinander.
+            // Kurze Verzögerung, damit ein extrem kurzes Anhalten nicht jedes Mal die Musik stoppt.
+            if (Time.timeScale <= 0f)
+            {
+                _beatmapPauseTimer += Time.unscaledDeltaTime;
+                if (_beatmapPauseTimer > 0.1f && !_beatmapPausedMusic && _beatmapMusicStarted &&
+                    music.clip == _beatmapSong && music.isPlaying && !audio.IsMusicPaused())
+                {
+                    audio.PauseMusic();
+                    _beatmapPausedMusic = true;
+                }
+                return;
+            }
+            _beatmapPauseTimer = 0f;
+            if (_beatmapPausedMusic)
+            {
+                _beatmapPausedMusic = false;
+                audio.ResumeMusic();
+            }
+
+            if (!UpdateBeatmapTime(audio, music)) return;
+
+            SpawnUpcomingBeatmapNotes();
+            UpdateBeatmapNotes();
+            HandleBeatmapInput();
+        }
+
+        /// <summary>Aktualisiert die Song-Zeit. False = Noten diesen Frame nicht bewegen (angehalten oder beendet).</summary>
+        private bool UpdateBeatmapTime(AudioManager audio, AudioSource music)
+        {
+            if (!_beatmapMusicStarted)
+            {
+                _beatmapLeadIn -= Time.deltaTime;
+                if (_beatmapLeadIn > 0f)
+                {
+                    _beatmapTime = -_beatmapLeadIn - beatmapOffset;
+                    return true;
+                }
+
+                audio.PlayLevelMusic(_beatmapSong, _beatmapLoop);
+                _beatmapMusicStarted = true;
+                _beatmapLastRawTime = 0;
+                _beatmapTime = -beatmapOffset;
+                return true;
+            }
+
+            // Kurz andere Musik (z.B. Karten-Musik): Noten bleiben stehen, bis der Song weiterläuft.
+            if (music.clip != _beatmapSong) return false;
+
+            // Song ohne Wiederholung ist zu Ende -> wieder normale Noten.
+            if (!music.isPlaying && !audio.IsMusicPaused())
+            {
+                StopBeatmap();
+                return false;
+            }
+
+            if (!music.isPlaying) return true; // Musik von Hand pausiert: Noten bleiben stehen
+
+            double raw = music.timeSamples / (double)music.clip.frequency;
+            if (raw < _beatmapLastRawTime - _beatmapClipLength * 0.5) _beatmapLoopIndex++; // Song startet von vorne
+            _beatmapLastRawTime = raw;
+
+            double actual = _beatmapLoopIndex * _beatmapClipLength + raw - beatmapOffset;
+
+            // Die Abspielposition springt nur in kleinen Audio-Puffer-Schritten - mit der Frame-Zeit
+            // glätten, damit die Noten flüssig laufen. Bei größerer Abweichung direkt springen.
+            double predicted = _beatmapTime + Time.unscaledDeltaTime * music.pitch;
+            _beatmapTime = System.Math.Abs(actual - predicted) > 0.08 ? actual : predicted + (actual - predicted) * 0.1;
+            return true;
+        }
+
+        private float GetHitZoneX() => hitZoneMarker != null ? hitZoneMarker.anchoredPosition.x : 0f;
+
+        /// <summary>Tempo der Beatmap-Noten in UI-Pixeln pro Sekunde.</summary>
+        private float GetBeatmapPixelsPerSecond()
+        {
+            float distance = Mathf.Max(1f, _laneLength - GetHitZoneX());
+            return distance / Mathf.Max(0.1f, beatmapNoteTravelTime) * _speedMultiplier;
+        }
+
+        /// <summary>So viele Sekunden vor ihrem Zeitpunkt erscheint eine Note am rechten Rand.</summary>
+        private float GetBeatmapSpawnLeadTime()
+        {
+            return (Mathf.Max(1f, _laneLength - GetHitZoneX()) + noteIconSize) / GetBeatmapPixelsPerSecond();
+        }
+
+        private void SpawnUpcomingBeatmapNotes()
+        {
+            double spawnUntil = _beatmapTime + GetBeatmapSpawnLeadTime();
+
+            for (int safety = 0; safety < 256; safety++)
+            {
+                if (_beatmapNextIndex >= _beatmapSource.Length)
+                {
+                    if (!_beatmapLoop) return;
+                    _beatmapNextIndex = 0;
+                    _beatmapNextLoop++;
+                }
+
+                BeatmapFileNote data = _beatmapSource[_beatmapNextIndex];
+                double time = _beatmapNextLoop * _beatmapClipLength + data.time;
+                if (time > spawnUntil) return;
+
+                _beatmapNextIndex++;
+                if (time + data.duration < _beatmapTime - 0.5) continue; // längst vorbei (z.B. Spur war ausgeblendet)
+                SpawnBeatmapNote(data, time);
+            }
+        }
+
+        private void SpawnBeatmapNote(BeatmapFileNote data, double time)
+        {
+            GameObject rootObject = new GameObject("BeatmapNote", typeof(RectTransform));
+            rootObject.transform.SetParent(laneContainer, false);
+            RectTransform root = (RectTransform)rootObject.transform;
+            root.anchorMin = new Vector2(0f, 0.5f);
+            root.anchorMax = new Vector2(0f, 0.5f);
+            root.pivot = new Vector2(0.5f, 0.5f);
+            root.sizeDelta = Vector2.zero;
+
+            BeatmapLaneNote note = new BeatmapLaneNote
+            {
+                Root = root,
+                Time = time,
+                Duration = Mathf.Max(0f, data.duration),
+                State = BeatmapNoteState.Waiting
+            };
+
+            // Halte-Note: farbiger Balken nach rechts (zuerst erzeugt = hinter dem Icon)
+            if (note.Duration > 0.05f)
+            {
+                GameObject tailObject = new GameObject("HoldTail", typeof(RectTransform), typeof(Image));
+                tailObject.transform.SetParent(root, false);
+                note.Tail = (RectTransform)tailObject.transform;
+                note.Tail.anchorMin = new Vector2(0.5f, 0.5f);
+                note.Tail.anchorMax = new Vector2(0.5f, 0.5f);
+                note.Tail.pivot = new Vector2(0f, 0.5f);
+                note.Tail.anchoredPosition = Vector2.zero;
+                note.TailImage = tailObject.GetComponent<Image>();
+                note.TailImage.raycastTarget = false;
+            }
+
+            GameObject iconObject = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+            iconObject.transform.SetParent(root, false);
+            note.Icon = (RectTransform)iconObject.transform;
+            note.Icon.sizeDelta = new Vector2(noteIconSize, noteIconSize);
+            note.IconImage = iconObject.GetComponent<Image>();
+            note.IconImage.raycastTarget = false;
+
+            int keyIndex = _beatmapRandomKeys ? Random.Range(0, ActiveKeyCount) : Mathf.Abs(data.lane) % ActiveKeyCount;
+            ApplyBeatmapKey(note, keyIndex);
+
+            _beatmapNotes.Add(note);
+        }
+
+        private void ApplyBeatmapKey(BeatmapLaneNote note, int keyIndex)
+        {
+            note.KeyIndex = Mathf.Clamp(keyIndex, 0, laneKeys.Count - 1);
+            LaneKeyDefinition key = laneKeys[note.KeyIndex];
+            if (note.IconImage != null) note.IconImage.sprite = key.icon;
+            if (note.TailImage != null)
+            {
+                Color tailColor = key.auraColor;
+                tailColor.a = 0.55f;
+                note.TailImage.color = tailColor;
+            }
+        }
+
+        private void UpdateBeatmapNotes()
+        {
+            float hitX = GetHitZoneX();
+            float pixelsPerSecond = GetBeatmapPixelsPerSecond();
+            float halfIcon = noteIconSize * 0.5f;
+
+            for (int i = _beatmapNotes.Count - 1; i >= 0; i--)
+            {
+                BeatmapLaneNote note = _beatmapNotes[i];
+                if (note.Root == null)
+                {
+                    _beatmapNotes.RemoveAt(i);
+                    continue;
+                }
+
+                float x = hitX + (float)(note.Time - _beatmapTime) * pixelsPerSecond;
+                float tailLength = note.Duration * pixelsPerSecond;
+
+                if (note.State == BeatmapNoteState.Holding)
+                {
+                    // Kopf bleibt auf der Hit-Zone stehen, der Balken wird kürzer.
+                    float remaining = (float)(note.Time + note.Duration - _beatmapTime);
+                    x = hitX;
+                    tailLength = Mathf.Max(0f, remaining * pixelsPerSecond);
+
+                    if (remaining <= 0f) CompleteHold(note);
+                    else if (!IsLaneKeyHeld(note.KeyIndex))
+                    {
+                        if (remaining <= holdReleaseTolerance) CompleteHold(note);
+                        else FailHold(note);
+                    }
+                }
+                else if (note.State == BeatmapNoteState.Waiting && x < hitX - halfIcon)
+                {
+                    // verpasst: blasser, läuft weiter nach links raus
+                    note.State = BeatmapNoteState.Missed;
+                    SetBeatmapNoteAlpha(note, 0.35f);
+                }
+
+                if (note.State == BeatmapNoteState.Done)
+                {
+                    x = hitX;
+                    tailLength = 0f;
+                }
+
+                note.Root.anchoredPosition = new Vector2(x, 0f);
+                if (note.Tail != null) note.Tail.sizeDelta = new Vector2(tailLength, noteIconSize * holdTailHeight);
+
+                if (!AnimateBeatmapNote(note) || (note.State == BeatmapNoteState.Missed && x + tailLength < -noteIconSize))
+                {
+                    Destroy(note.Root.gameObject);
+                    _beatmapNotes.RemoveAt(i);
+                }
+            }
+        }
+
+        /// <summary>Treffer-/Halte-Effekt. False = Note ist fertig und kann weg.</summary>
+        private bool AnimateBeatmapNote(BeatmapLaneNote note)
+        {
+            if (note.State != BeatmapNoteState.Holding && note.State != BeatmapNoteState.Done) return true;
+
+            note.FlashTimer -= Time.deltaTime;
+            float t = Mathf.Clamp01(note.FlashTimer / Mathf.Max(0.01f, hitFlashDuration)); // 1 = gerade getroffen
+            Vector2 baseSize = new Vector2(noteIconSize, noteIconSize);
+
+            if (note.State == BeatmapNoteState.Holding)
+            {
+                // wie bei den normalen Noten: kurz größer + heller, dann leicht leuchtend halten
+                note.Icon.sizeDelta = Vector2.Lerp(baseSize, baseSize * hitScaleMultiplier, t);
+                Color holdColor = Color.white * Mathf.Lerp(1.5f, hitFlashBrightness, t);
+                holdColor.a = 1f;
+                note.IconImage.color = holdColor;
+                return true;
+            }
+
+            // Fertig: aufploppen und ausblenden (zu früh losgelassen: nur ausblenden)
+            if (note.Failed)
+            {
+                SetBeatmapNoteAlpha(note, t * 0.5f);
+            }
+            else
+            {
+                note.Icon.sizeDelta = Vector2.Lerp(baseSize * hitScaleMultiplier, baseSize, t);
+                Color flashColor = Color.white * Mathf.Lerp(1f, hitFlashBrightness, t);
+                flashColor.a = t;
+                note.IconImage.color = flashColor;
+                if (note.TailImage != null)
+                {
+                    Color tailColor = note.TailImage.color;
+                    tailColor.a = 0.55f * t;
+                    note.TailImage.color = tailColor;
+                }
+            }
+            return note.FlashTimer > 0f;
+        }
+
+        private void SetBeatmapNoteAlpha(BeatmapLaneNote note, float alpha)
+        {
+            if (note.IconImage != null) note.IconImage.color = new Color(1f, 1f, 1f, alpha);
+            if (note.TailImage != null)
+            {
+                Color tailColor = note.TailImage.color;
+                tailColor.a = 0.55f * alpha;
+                note.TailImage.color = tailColor;
+            }
+        }
+
+        private bool IsLaneKeyHeld(int keyIndex)
+        {
+            if (_resolvedKeyControls == null || keyIndex < 0 || keyIndex >= _resolvedKeyControls.Length) return false;
+            KeyControl control = _resolvedKeyControls[keyIndex];
+            return control != null && control.isPressed;
+        }
+
+        private void HandleBeatmapInput()
+        {
+            if (Keyboard.current == null || _resolvedKeyControls == null) return;
+
+            float hitX = GetHitZoneX();
+            float pixelsPerSecond = GetBeatmapPixelsPerSecond();
+            float halfIcon = noteIconSize * 0.5f;
+
+            for (int k = 0; k < _resolvedKeyControls.Length; k++)
+            {
+                KeyControl control = _resolvedKeyControls[k];
+                if (control == null || !control.wasPressedThisFrame) continue;
+
+                // Gleiche Regel wie bei den normalen Noten: Treffer, solange das Icon die Hit-Zone berührt.
+                BeatmapLaneNote best = null;
+                float bestRatio = float.MaxValue;
+                foreach (BeatmapLaneNote note in _beatmapNotes)
+                {
+                    if (note.State != BeatmapNoteState.Waiting || note.KeyIndex != k) continue;
+
+                    float x = hitX + (float)(note.Time - _beatmapTime) * pixelsPerSecond;
+                    float ratio = Mathf.Abs(x - hitX) / halfIcon;
+                    if (ratio <= 1f && ratio < bestRatio)
+                    {
+                        bestRatio = ratio;
+                        best = note;
+                    }
+                }
+
+                if (best != null)
+                {
+                    RegisterBeatmapHit(best, bestRatio);
+                }
+                else
+                {
+                    ShowFeedback("Schlecht");
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlayMissHitSound();
+                }
+            }
+        }
+
+        private void RegisterBeatmapHit(BeatmapLaneNote note, float hitRatio)
+        {
+            string rating = hitRatio <= perfectHitRatio ? "Perfekt"
+                : hitRatio <= goodHitRatio ? "Gut"
+                : "OK";
+
+            ShowFeedback(rating);
+            PlayHitSound(rating);
+            TriggerBeatmapAura(note, hitRatio);
+
+            note.FlashTimer = hitFlashDuration;
+            note.State = note.Duration > 0.05f ? BeatmapNoteState.Holding : BeatmapNoteState.Done;
+        }
+
+        /// <summary>Halte-Note bis zum Ende gehalten: zweiter Treffer (perfekt).</summary>
+        private void CompleteHold(BeatmapLaneNote note)
+        {
+            ShowFeedback("Perfekt");
+            PlayHitSound("Perfekt");
+            TriggerBeatmapAura(note, 0f);
+            note.State = BeatmapNoteState.Done;
+            note.FlashTimer = hitFlashDuration;
+        }
+
+        /// <summary>Halte-Note zu früh losgelassen.</summary>
+        private void FailHold(BeatmapLaneNote note)
+        {
+            ShowFeedback("Schlecht");
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayMissHitSound();
+            note.State = BeatmapNoteState.Done;
+            note.Failed = true;
+            note.FlashTimer = hitFlashDuration;
+            note.Icon.sizeDelta = new Vector2(noteIconSize, noteIconSize);
+        }
+
+        private void TriggerBeatmapAura(BeatmapLaneNote note, float hitRatio)
+        {
+            if (_player == null) return;
+            LaneKeyDefinition key = laneKeys[note.KeyIndex];
+            _player.TriggerAuraHit(key.auraColor, key.noteAuraImages, hitRatio);
         }
     }
 }

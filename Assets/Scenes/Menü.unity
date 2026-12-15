@@ -6242,7 +6242,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4278917673
   m_fontColor: {r: 0.16, g: 0.1, b: 0.045, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6255,7 +6255,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -16523,7 +16523,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4278917673
   m_fontColor: {r: 0.16, g: 0.1, b: 0.045, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -16536,7 +16536,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -18960,7 +18960,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4278917673
   m_fontColor: {r: 0.16, g: 0.1, b: 0.045, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -18973,7 +18973,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -23453,14 +23453,26 @@ MonoBehaviour:
       enemies:
       - enemyPrefab: {fileID: 2781122862677714322, guid: f81c5e4818bab8a49a2d8203b390b60b, type: 3}
         count: 1
+      song: {fileID: 8300000, guid: 0e7aa16e1cccd4f44aa275acaaf2ce9a, type: 3}
+      beatmapJson: {fileID: 4900000, guid: dc7bf173a44dfbd4e94f3f463229d63c, type: 3}
+      loopSong: 1
+      keyMode: 0
     - levelName: Basics 2
       enemies:
       - enemyPrefab: {fileID: 2781122862677714322, guid: f81c5e4818bab8a49a2d8203b390b60b, type: 3}
         count: 2
+      song: {fileID: 0}
+      beatmapJson: {fileID: 0}
+      loopSong: 1
+      keyMode: 0
     - levelName: Basics 3
       enemies:
       - enemyPrefab: {fileID: 2781122862677714322, guid: f81c5e4818bab8a49a2d8203b390b60b, type: 3}
         count: 3
+      song: {fileID: 0}
+      beatmapJson: {fileID: 0}
+      loopSong: 1
+      keyMode: 0
     mapSettings:
       autoDetectGround: 1
       mapCenter: {x: 0, y: 0, z: 0}
@@ -23501,14 +23513,34 @@ MonoBehaviour:
     levels:
     - levelName: 
       enemies: []
+      song: {fileID: 0}
+      beatmapJson: {fileID: 0}
+      loopSong: 1
+      keyMode: 0
     - levelName: 
       enemies: []
+      song: {fileID: 0}
+      beatmapJson: {fileID: 0}
+      loopSong: 1
+      keyMode: 0
     - levelName: 
       enemies: []
+      song: {fileID: 0}
+      beatmapJson: {fileID: 0}
+      loopSong: 1
+      keyMode: 0
     - levelName: 
       enemies: []
+      song: {fileID: 0}
+      beatmapJson: {fileID: 0}
+      loopSong: 1
+      keyMode: 0
     - levelName: 
       enemies: []
+      song: {fileID: 0}
+      beatmapJson: {fileID: 0}
+      loopSong: 1
+      keyMode: 0
     mapSettings:
       autoDetectGround: 1
       mapCenter: {x: 0, y: 0, z: 0}
@@ -28266,6 +28298,6 @@ SceneRoots:
   - {fileID: 357983208}
   - {fileID: 2066034873}
   - {fileID: 1815780207}
-  - {fileID: 1978272204}
   - {fileID: 1877237626}
+  - {fileID: 1978272204}
   - {fileID: 47059930}

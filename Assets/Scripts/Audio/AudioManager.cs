@@ -279,6 +279,54 @@ namespace RhythmWitchClone.Audio
 
         public bool IsMusicPaused() => _isMusicPaused;
 
+        /// <summary>Die AudioSource der Musik (damit die Beat-Lane sich mit dem Song synchronisieren kann).</summary>
+        public AudioSource MusicSource => _musicPlaybackSource;
+
+        /// <summary>
+        /// Spielt den Song eines Levels (aus dem LevelManager) - startet immer von vorne, normales
+        /// Tempo. Bei Levels mit Beatmap ruft die Beat-Lane das nach der Vorlaufzeit auf.
+        /// loop = false: nach dem Song bleibt es still.
+        /// Läuft gerade Karten-Musik (SetSheetMusic), startet der Song erst, wenn diese endet.
+        /// </summary>
+        public void PlayLevelMusic(AudioClip clip, bool loop)
+        {
+            if (_musicPlaybackSource == null) return;
+
+            if (_sheetMusicOwner != null)
+            {
+                _previousMusic = clip;
+                _previousMusicTime = 0f;
+                _previousLoop = loop;
+                _previousPlaylistIndex = -1;
+                return;
+            }
+
+            _currentPlaylistIndex = -1; // Playlist darf den Song nicht ersetzen
+            _musicPlaybackSource.Stop();
+            _isMusicPaused = false;
+            if (clip == null) return;
+
+            _musicPlaybackSource.pitch = 1f;
+            _musicPlaybackSource.clip = clip;
+            _musicPlaybackSource.loop = loop;
+            _musicPlaybackSource.Play();
+        }
+
+        /// <summary>Stoppt die Musik komplett (z.B. Stille während der Beatmap-Vorlaufzeit).</summary>
+        public void StopMusic()
+        {
+            if (_musicPlaybackSource == null) return;
+            _currentPlaylistIndex = -1;
+            _isMusicPaused = false;
+            if (_sheetMusicOwner != null)
+            {
+                _previousMusic = null;
+                _previousPlaylistIndex = -1;
+                return;
+            }
+            _musicPlaybackSource.Stop();
+        }
+
         /// <summary>
         /// Sucht alle AudioSources in der aktuell geladenen Szene(n) und merkt sich ihre
         /// Ursprungslautstärke, falls sie noch nicht bekannt sind. Bereits bekannte, aber
