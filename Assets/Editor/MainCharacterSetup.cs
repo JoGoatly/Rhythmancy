@@ -121,9 +121,9 @@ namespace RhythmWitchClone.EditorTools
         public static void Validate()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<MusicSheetCatalog>(CatalogPath);
-            Check(catalog != null && catalog.sheets.Length >= 3, "Catalog missing");
-            Check(catalog.sheets.All(s => s != null && !string.IsNullOrWhiteSpace(s.id)), "Invalid sheet IDs");
-            Check(catalog.sheets.Select(s => s.id).Distinct().Count() == catalog.sheets.Length, "Duplicate sheet IDs");
+            Check(catalog != null && catalog.AllSheets.Count() >= 3, "Catalog missing");
+            Check(catalog.AllSheets.All(s => s != null && !string.IsNullOrWhiteSpace(s.id)), "Invalid sheet IDs");
+            Check(catalog.AllSheets.Select(s => s.id).Distinct().Count() == catalog.AllSheets.Count(), "Duplicate sheet IDs");
             foreach (MusicSheetClass kind in Enum.GetValues(typeof(MusicSheetClass))) Check(catalog.GetStarter(kind) != null, "Missing starter " + kind);
             var before = new SaveData(); GameSession.WriteToSaveData(before);
             int slot = GameSession.SelectedSaveSlot;

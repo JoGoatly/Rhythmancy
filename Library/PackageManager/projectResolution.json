@@ -385,6 +385,16 @@
       "source": "builtin",
       "testable": false
     },
+    "com.unity.2d.tilemap@1.0.0": {
+      "name": "com.unity.2d.tilemap",
+      "displayName": "2D Tilemap Editor",
+      "resolvedPath": "/home/alexander/Dokumente/GitHub/Rhythmancy/Library/PackageCache/com.unity.2d.tilemap@1b7694d563d9",
+      "fingerprint": "1b7694d563d96f3bac07a4f58c2562fa6a381239",
+      "editorCompatibility": "2019.2.0a1",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
     "com.unity.modules.subsystems@1.0.0": {
       "name": "com.unity.modules.subsystems",
       "displayName": "Subsystems",

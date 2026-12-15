@@ -12,7 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87e2172647b34d60800173ae11be0891, type: 3}
   m_Name: MusicSheetCatalog
   m_EditorClassIdentifier: 
-  sheets:
-  - {fileID: 11400000, guid: 4f1f5e2fb2e04d5adbe1614cc3210b87, type: 2}
-  - {fileID: 11400000, guid: f5c62ce866a9c0895b79f43518406d41, type: 2}
-  - {fileID: 11400000, guid: 31a4c498d3212dd668edc285712a0119, type: 2}
+  attack:
+    sheets:
+    - {fileID: 11400000, guid: 4f1f5e2fb2e04d5adbe1614cc3210b87, type: 2}
+  defense:
+    sheets:
+    - {fileID: 11400000, guid: f5c62ce866a9c0895b79f43518406d41, type: 2}
+    - {fileID: 11400000, guid: 5d81a1e4f7d4c3c84a601ca363f8a6bb, type: 2}
+    - {fileID: 11400000, guid: 7945e972b92d3bf6490d9985f9bef5a9, type: 2}
+  special:
+    sheets:
+    - {fileID: 11400000, guid: 31a4c498d3212dd668edc285712a0119, type: 2}
+  sheets: []

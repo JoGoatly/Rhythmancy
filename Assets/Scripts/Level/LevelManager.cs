@@ -597,13 +597,15 @@ namespace RhythmWitchClone.Levels
                 }
             }
 
-            // Steine und Büsche im Inneren (ohne Hitbox).
+            // Steine blockieren, Büsche bleiben passierbar.
             for (int i = 0; i < map.rockCount && map.rockSprites.Count > 0; i++)
             {
                 if (TryGetInteriorPoint(map, playerPosition, map.clearRadiusAroundPlayer, out Vector3 position))
                 {
                     float height = UnityEngine.Random.Range(map.rockHeightRange.x, map.rockHeightRange.y);
-                    SpawnProp(map.rockSprites, position, height, map, propsParent, cameraRotation, "Rock");
+                    var rock = SpawnProp(map.rockSprites, position, height, map, propsParent, cameraRotation, "Rock");
+                    var drawing = rock.GetComponentInChildren<SpriteRenderer>();
+                    if (drawing != null) ForestPropPhysics.Configure(rock, "Rock", height, drawing.bounds.size.x);
                 }
             }
 

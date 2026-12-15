@@ -148,7 +148,9 @@ namespace RhythmWitchClone.Gameplay
             // Verhindert, dass sich CharacterControllers von Gegnern gegenseitig wegschieben
             // (Unity würde sie sonst standardmäßig physikalisch auseinanderdrücken).
             // Setzt voraus, dass das Gegner-Prefab einer eigenen Layer zugewiesen ist (siehe Setup).
-            Physics.IgnoreLayerCollision(gameObject.layer, gameObject.layer, true);
+            int enemyLayer = LayerMask.NameToLayer("Enemy");
+            if (enemyLayer >= 0 && gameObject.layer == enemyLayer)
+                Physics.IgnoreLayerCollision(enemyLayer, enemyLayer, true);
         }
 
         private void Start()
@@ -387,6 +389,7 @@ namespace RhythmWitchClone.Gameplay
             FaceDirection(direction);
 
             float groundSpeedMultiplier = LevelManager.Instance != null ? LevelManager.Instance.GetSpeedMultiplierAt(transform.position) : 1f; // z.B. Büsche bremsen
+            groundSpeedMultiplier = Mathf.Min(groundSpeedMultiplier, BushSlowZone.GetMultiplierAt(transform.position));
             Vector3 motion = direction * moveSpeed * groundSpeedMultiplier + Vector3.up * _verticalVelocity.y;
             _controller.Move(motion * Time.deltaTime);
         }

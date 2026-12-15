@@ -1,0 +1,1 @@
+PASS Unity Play Mode: all three categories/colors and grouped lists; DEF shield 50% damage reduction for 5s, 30 mana; instant full heal for 70 mana; exact/insufficient mana; expiration, pause delta, switching and disable cleanup; modified asset values (25%/2s/15 mana) applied without controller changes; starter ATK and SPC preserved. Saves isolated in a temporary directory.

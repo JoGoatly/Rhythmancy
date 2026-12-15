@@ -270,6 +270,7 @@ namespace RhythmWitchClone.EditorTools
                 var renderer=tile.AddComponent<SpriteRenderer>(); renderer.sprite=grass; renderer.sharedMaterial=DrawingMaterial(grass.texture);
                 renderer.sharedMaterial.shader=Shader.Find("Rhythmancy/PaperGround");
             }
+            ForestTilemapSetup.ConvertGround(root);
             // Continuous collision boundary sits inside the double tree belt.
             Wall(root,center+new Vector3(-33,2,0),new Vector3(1,4,54));
             Wall(root,center+new Vector3(33,2,0),new Vector3(1,4,54));
@@ -346,7 +347,7 @@ namespace RhythmWitchClone.EditorTools
             visual.transform.rotation=rotation; visual.transform.localScale=Vector3.one*scale;
             visual.transform.position=position+rotation*Vector3.up*(-sprite.bounds.min.y*scale);
             var renderer=visual.AddComponent<SpriteRenderer>(); renderer.sprite=sprite; renderer.sharedMaterial=DrawingMaterial(sprite.texture); renderer.flipX=random.Next(2)==0;
-            if(solid) { var trunk=prop.AddComponent<CapsuleCollider>(); trunk.radius=.3f; trunk.height=2; trunk.center=Vector3.up; }
+            ForestPropPhysics.Configure(prop, name, height, sprite.bounds.size.x * scale);
         }
         // Capture from serialized scenes without saving preview-only state or touching save slots.
         public static void CapturePreview()

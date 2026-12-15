@@ -54,15 +54,21 @@
     <Compile Include="Assets/Editor/NoteEnemySetup.cs" />
     <Compile Include="Assets/Editor/RhythmancyMenuSmokeTests.cs" />
     <Compile Include="Assets/Editor/ShopSceneSetup.cs" />
+    <Compile Include="Assets/Editor/MusicSheetBuffSetup.cs" />
     <Compile Include="Assets/Editor/NoteEnemyRuntimeChecks.cs" />
+    <Compile Include="Assets/Editor/ForestCollisionSetup.cs" />
     <Compile Include="Assets/Editor/IllustratedMenuSetup.cs" />
     <Compile Include="Assets/Editor/JourneyRuntimeChecks.cs" />
     <Compile Include="Assets/Editor/GameTypographySetup.cs" />
     <Compile Include="Assets/Editor/StandaloneBuild.cs" />
     <Compile Include="Assets/Editor/JourneyMapSetup.cs" />
+    <Compile Include="Assets/Editor/ForestTilemapSetup.cs" />
     <Compile Include="Assets/Editor/MainCharacterSetup.cs" />
+    <Compile Include="Assets/Editor/ForestCollisionRuntimeChecks.cs" />
+    <Compile Include="Assets/Editor/MusicSheetBuffRuntimeChecks.cs" />
     <Compile Include="Assets/Editor/MainCharacterRuntimeChecks.cs" />
     <Compile Include="Assets/Editor/HanddrawnGameplaySetup.cs" />
+    <Compile Include="Assets/Editor/MainCharacterSheetInspector.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
@@ -1203,6 +1209,10 @@
     </Reference>
     <Reference Include="Unity.VisualScripting.Core">
       <HintPath>Library/ScriptAssemblies/Unity.VisualScripting.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.2D.Tilemap.Editor">
+      <HintPath>Library/ScriptAssemblies/Unity.2D.Tilemap.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.RenderPipelines.Universal.Config.Runtime">

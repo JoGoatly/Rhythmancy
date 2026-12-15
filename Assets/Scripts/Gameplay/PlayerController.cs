@@ -899,6 +899,7 @@ namespace RhythmWitchClone.Gameplay
             _velocity.y += gravity * Time.deltaTime;
 
             float groundSpeedMultiplier = LevelManager.Instance != null ? LevelManager.Instance.GetSpeedMultiplierAt(transform.position) : 1f; // z.B. Büsche bremsen
+            groundSpeedMultiplier = Mathf.Min(groundSpeedMultiplier, BushSlowZone.GetMultiplierAt(transform.position));
             Vector3 motion = moveDirection * moveSpeed * groundSpeedMultiplier + Vector3.up * _velocity.y;
             _controller.Move(motion * Time.deltaTime);
         }

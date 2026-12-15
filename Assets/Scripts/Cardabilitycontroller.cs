@@ -100,6 +100,7 @@ namespace RhythmWitchClone.Gameplay
         private int _activeCardIndex = -1; // -1 = keine, 0 = Verteidigung, 1 = Angriff
         private float _specialCardPulseTimer;
         private float _defenseHealTimer;
+        private float _activeDurationRemaining;
 
         private readonly Dictionary<RectTransform, Quaternion> _cardRotations = new Dictionary<RectTransform, Quaternion>();
         private readonly Dictionary<RectTransform, Vector3> _cardScales = new Dictionary<RectTransform, Vector3>();
@@ -226,6 +227,16 @@ namespace RhythmWitchClone.Gameplay
                     $"{specialStunDuration:0.#}s betäubt\n" +
                     $"(nur bei vollem Mana)";
             }
+            SetSheetDescription(defCardText, _defSheet);
+            SetSheetDescription(atkCardText, _atkSheet);
+            SetSheetDescription(spcCardText, _spcSheet);
+        }
+
+        private static void SetSheetDescription(TMP_Text text, MusicSheetDefinition sheet)
+        {
+            if (text == null || sheet == null) return;
+            string color = ColorUtility.ToHtmlStringRGB(sheet.CategoryColor);
+            text.text = $"<color=#{color}><b>{sheet.displayName}</b></color>\n{sheet.EffectDescription}";
         }
 
         private void Update()
@@ -236,6 +247,7 @@ namespace RhythmWitchClone.Gameplay
                 if (_specialFeedbackTimer <= 0f && specialFeedbackText != null) specialFeedbackText.text = "";
             }
             HandleCardInput();
+            UpdateActiveDuration(Time.deltaTime);
             UpdateMana();
             UpdateCardVisuals(Time.deltaTime);
             UpdateManaBarUI();
@@ -304,16 +316,26 @@ namespace RhythmWitchClone.Gameplay
         /// </summary>
         private void ToggleCard(int cardIndex)
         {
+            if (cardIndex < 0 || cardIndex > 1 || player == null || player.CurrentHealth <= 0) return;
             if (_activeCardIndex == cardIndex)
             {
                 DeactivateCurrentCard();
                 return;
             }
 
+            var sheet = cardIndex == 0 ? _defSheet : _atkSheet;
+            float cost = sheet != null ? Mathf.Max(0, sheet.activationManaCost) : 0;
+            if (_currentMana < cost || (_currentMana <= 0 && (sheet == null || sheet.activation != MusicSheetActivation.Instant)))
+            {
+                if (specialFeedbackText != null) specialFeedbackText.text = $"Nicht genug Mana ({cost:0.#} benötigt).";
+                _specialFeedbackTimer = 2;
+                return;
+            }
             DeactivateCurrentCard();
+            _currentMana = Mathf.Max(0, _currentMana - cost);
             _specialCardPulseTimer = 0;
             _activeCardIndex = cardIndex;
-            _activeSheet = cardIndex == 0 ? _defSheet : _atkSheet;
+            _activeSheet = sheet;
             AudioManager.Instance?.SetSheetMusic(this, _activeSheet != null ? _activeSheet.selectedMusic : null);
             _defenseHealTimer = 0f;
 
@@ -321,6 +343,15 @@ namespace RhythmWitchClone.Gameplay
 
             if (_activeSheet != null)
             {
+                if (_activeSheet.healToFull) player.Heal(player.MaxHealth);
+                if (_activeSheet.activation == MusicSheetActivation.Instant)
+                {
+                    if (!_activeSheet.healToFull) player.Heal(Mathf.Max(0, _activeSheet.healingAmount));
+                    DeactivateCurrentCard();
+                    UpdateManaBarUI();
+                    return;
+                }
+                _activeDurationRemaining = Mathf.Max(.01f, _activeSheet.duration);
                 player.SetDamageReduction(_activeSheet.damageReduction);
                 player.SetAuraBonus(_activeSheet.auraDamageBonus, _activeSheet.auraRadiusBonus);
             }
@@ -337,8 +368,16 @@ namespace RhythmWitchClone.Gameplay
             }
 
             _activeCardIndex = -1;
+            _activeDurationRemaining = 0;
             _activeSheet = null;
             AudioManager.Instance?.ClearSheetMusic(this);
+        }
+
+        private void UpdateActiveDuration(float deltaTime)
+        {
+            if (_activeSheet == null || _activeSheet.activation != MusicSheetActivation.Timed) return;
+            _activeDurationRemaining -= Mathf.Max(0, deltaTime);
+            if (_activeDurationRemaining <= 0) DeactivateCurrentCard();
         }
 
         /// <summary>
@@ -394,7 +433,8 @@ namespace RhythmWitchClone.Gameplay
             {
                 _currentMana = Mathf.Max(0f, _currentMana - (_activeSheet != null ? _activeSheet.manaDrainPerSecond : manaDrainPerSecond) * Time.deltaTime);
 
-                if (_currentMana <= 0f)
+                float drain = _activeSheet != null ? _activeSheet.manaDrainPerSecond : manaDrainPerSecond;
+                if (_currentMana <= 0f && drain > 0)
                 {
                     // Mana leer - die Karte kann nicht weiter gehalten werden.
                     DeactivateCurrentCard();
